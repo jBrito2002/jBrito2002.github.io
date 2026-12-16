@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jBrito2002 — Portafolio Académico</title>
+  <meta name="description" content="Portafolio académico interactivo de José Rafael Brito — Ingeniería en Computación (UEES)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040914;
+      --bg-mid: #08182e;
+      --bg-abyss: #0c2644;
+      --panel: rgba(8, 22, 42, 0.88);
+      --panel-solid: #0a1b33;
+      --border: #1e4b7a;
+      --border-glow: #38bdf8;
+      --text: #e6f1ff;
+      --muted: #8ea9c9;
+      --cyan: #38bdf8;
+      --aqua: #22d3ee;
+      --orange: #ff8c38;
+      --gold: #facc15;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+      --pixel: 'Press Start 2P', 'Courier New', monospace;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-pixel: 0 4px 0 rgba(2, 6, 16, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--mono);
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(56, 189, 248, 0.22), transparent 65%),
+        linear-gradient(180deg, #061428 0%, #071930 40%, #040b18 100%);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Fondo de rayos de luz sutiles desde la superficie */
+    .caustics {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(112deg, transparent 20%, rgba(56, 189, 248, 0.045) 30%, transparent 42%),
+        linear-gradient(100deg, transparent 52%, rgba(34, 211, 238, 0.04) 60%, transparent 72%);
+      animation: driftRays 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftRays {
+      from { transform: translateX(-18px) scaleX(1); }
+      to { transform: translateX(18px) scaleX(1.06); }
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Modo CRT opcional */
+    body.crt-on::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    body.crt-on::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background: radial-gradient(circle, transparent 62%, rgba(0, 4, 12, 0.58) 100%);
+    }
+
+    body.crt-on .wrapper {
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.2);
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* HUD superior */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-pixel);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--pixel);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .blink-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+      animation: blink 1.2s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { opacity: 0.2; }
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pixel-btn {
+      font-family: var(--pixel);
+      font-size: 0.6rem;
+      padding: 8px 11px;
+      border: 2px solid var(--border);
+      background: #0b223f;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #020813;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .pixel-btn:hover,
+    .pixel-btn:focus-visible {
+      border-color: var(--cyan);
+      background: #12335e;
+      color: #fff;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #020813;
+    }
+
+    .pixel-btn.active {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .pixel-btn.primary {
+      background: var(--orange);
+      color: #120902;
+      border-color: #ffd09b;
+    }
+
+    .pixel-btn.primary:hover {
+      background: #ffa057;
+      color: #120902;
+      border-color: #fff;
+    }
+
+    /* Tarjeta de perfil estilo Save File */
+    .hero-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 26px;
+      background: linear-gradient(135deg, rgba(10, 29, 56, 0.92), rgba(6, 17, 34, 0.94));
+      border: 3px solid var(--border);
+      box-shadow: 0 6px 0 rgba(2, 6, 16, 0.95), inset 0 0 0 2px rgba(56, 189, 248, 0.14);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "PLAYER 01 // SAVE FILE LOADED";
+      position: absolute;
+      top: 0;
+      right: 16px;
+      background: var(--border);
+      color: #d9eeff;
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      padding: 5px 9px;
+    }
+
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border: 3px solid var(--cyan);
+      background: radial-gradient(circle at 50% 45%, #114070, #071930 75%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .avatar-box:hover {
+      transform: scale(1.06) rotate(-2deg);
+      border-color: var(--gold);
+    }
+
+    .avatar-box svg {
+      width: 80px;
+      height: 80px;
+      animation: bobFish 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bobFish {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-info h1 {
+      font-family: var(--pixel);
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      line-height: 1.45;
+      color: #fff;
+      margin-bottom: 8px;
+      text-shadow: 3px 3px 0 #071b34;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(4, 12, 26, 0.72);
+      border: 2px solid #173a61;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      display: block;
+      font-family: var(--pixel);
+      font-size: 0.48rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-family: var(--pixel);
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* Encabezados de sección */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 16px;
+    }
+
+    .section-title {
+      font-family: var(--pixel);
+      font-size: 0.86rem;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "▸";
+      color: var(--orange);
+    }
+
+    /* Selector de Mundos (Periodos) */
+    .world-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .world-tab {
+      font-family: var(--pixel);
+      font-size: 0.58rem;
+      padding: 9px 13px;
+      background: #07192f;
+      border: 2px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .world-tab.active {
+      background: #10325c;
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.2);
+    }
+
+    .world-tab.locked {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .world-tab.shake {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Filtros de tecnología / materia */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-chip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      background: rgba(8, 22, 42, 0.85);
+      border: 1.5px solid #244f7c;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--cyan);
+      border-color: #b7eaff;
+      color: #041122;
+    }
+
+    /* Grid de cartuchos / niveles */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .stage-card {
+      background: var(--panel);
+      border: 3px solid var(--border);
+      box-shadow: 0 6px 0 rgba(2, 6, 16, 0.95);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+      animation: cardPop 0.25s ease;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stage-card:hover,
+    .stage-card.selected {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 0 rgba(2, 6, 16, 0.95), 0 0 22px rgba(250, 204, 21, 0.18);
+    }
+
+    .stage-card.selected::after {
+      content: "▸ P1";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      background: var(--gold);
+      color: #161002;
+      padding: 4px 7px;
+      z-index: 3;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    .stage-banner {
+      position: relative;
+      height: 158px;
+      border-bottom: 3px solid var(--border);
+      background: #061326;
+      overflow: hidden;
+    }
+
+    .stage-banner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--pixel);
+      font-size: 0.48rem;
+      padding: 5px 8px;
+      border: 2px solid;
+      background: rgba(4, 10, 22, 0.9);
+      z-index: 2;
+    }
+
+    .status-cleared {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .status-pending {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .stage-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .stage-meta {
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      font-family: var(--pixel);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .stage-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #b7e6ff;
+    }
+
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed #204973;
+    }
+
+    /* Leyenda de teclado */
+    .kbd-hint {
+      margin-top: 14px;
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .kbd-hint span {
+      color: var(--cyan);
+    }
+
+    /* Mapa de carpetas del repositorio */
+    .tree-panel {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-pixel);
+      padding: 20px;
+    }
+
+    .tree-list {
+      list-style: none;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tree-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(4, 12, 26, 0.65);
+      border: 1px solid #1b3f66;
+    }
+
+    .tree-item a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tree-item a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .tree-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Modal de ficha de nivel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 7, 16, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel-solid);
+      border: 3px solid var(--gold);
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.85), 0 0 40px rgba(56, 189, 248, 0.25);
+      animation: modalIn 0.18s ease;
+    }
+
+    @keyframes modalIn {
+      from { transform: scale(0.94) translateY(8px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #0f2c52;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .modal-head-title {
+      font-family: var(--pixel);
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    .modal-banner {
+      height: 170px;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .modal-banner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title-row h2 {
+      font-family: var(--pixel);
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .modal-subtitle {
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    .modal-bars {
+      display: grid;
+      gap: 10px;
+      background: rgba(4, 12, 26, 0.65);
+      border: 1px solid #1d446e;
+      padding: 14px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 5px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #08182e;
+      border: 2px solid #245080;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green) 0px,
+        var(--green) 8px,
+        #16996a 8px,
+        #16996a 10px
+      );
+      transition: width 0.45s ease;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .modal-bullets li::before {
+      content: "■ ";
+      color: var(--orange);
+    }
+
+    .modal-credits {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed #204973;
+    }
+
+    .modal-credits a {
+      color: var(--cyan);
+    }
+
+    /* Toast de notificaciones */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0e2c52;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--pixel);
+      font-size: 0.56rem;
+      padding: 11px 16px;
+      box-shadow: 0 6px 0 #020813;
+      z-index: 2000;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 2px dashed #1d446e;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        padding-top: 34px;
+      }
+
+      .avatar-box {
+        width: 92px;
+        height: 92px;
+      }
+
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="caustics" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrapper">
+    <!-- Barra HUD -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="blink-dot" aria-hidden="true"></span>
+        <span>JBRITO2002.GITHUB.IO</span>
+      </div>
+      <nav class="hud-controls" aria-label="Controles de pantalla y enlaces">
+        <button id="crt-toggle" class="pixel-btn" type="button" aria-pressed="false">CRT: OFF</button>
+        <button id="sfx-toggle" class="pixel-btn" type="button" aria-pressed="false">SFX: OFF</button>
+        <a class="pixel-btn" href="https://github.com/jBrito2002/jBrito2002.github.io" target="_blank" rel="noopener">REPO ↗</a>
+      </nav>
+    </header>
+
+    <!-- Perfil / Save File -->
+    <section class="hero-card" aria-label="Perfil del estudiante">
+      <div class="avatar-box" id="hero-fish" role="button" tabindex="0" title="Haz clic 5 veces..." aria-label="Pez pixel art de Shoal Feast">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="5" width="1" height="6" fill="#e65100"/>
+          <rect x="3" y="6" width="1" height="4" fill="#ff7043"/>
+          <rect x="4" y="5" width="2" height="6" fill="#ff8c38"/>
+          <rect x="6" y="4" width="5" height="8" fill="#ff8c38"/>
+          <rect x="11" y="5" width="2" height="6" fill="#ff8c38"/>
+          <rect x="13" y="6" width="1" height="4" fill="#ff7043"/>
+          <rect x="7" y="3" width="3" height="1" fill="#ffa726"/>
+          <rect x="7" y="12" width="2" height="1" fill="#e65100"/>
+          <rect x="6" y="9" width="5" height="2" fill="#ffd54f"/>
+          <rect x="10" y="6" width="2" height="2" fill="#ffffff"/>
+          <rect x="11" y="6" width="1" height="2" fill="#0d1b2a"/>
+          <rect x="12" y="9" width="2" height="1" fill="#bf360c"/>
+        </svg>
+      </div>
+
+      <div class="hero-info">
+        <h1>JOSÉ RAFAEL BRITO</h1>
+        <p class="hero-sub">INGENIERÍA EN COMPUTACIÓN · UEES · PORTAFOLIO ACADÉMICO</p>
+        <p class="hero-desc">
+          Selector interactivo de proyectos desarrollados a lo largo de la carrera, organizados por periodo y materia.
+          Cada proyecto vive en su propio repositorio independiente y aquí puedes inspeccionar sus mecánicas, stack y documentación.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#stage-select" class="pixel-btn primary" id="start-btn">▶ ENTER WORLD 2026-2</a>
+          <a href="https://github.com/jBrito2002" target="_blank" rel="noopener" class="pixel-btn">★ GITHUB</a>
+          <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
+        </div>
+
+        <div class="stats-strip" id="stats-strip">
+          <!-- Rellenado dinámicamente desde JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector de Mundos / Niveles -->
+    <section id="stage-select" aria-label="Selector de proyectos">
+      <div class="section-head">
+        <h2 class="section-title">SELECT STAGE</h2>
+        <div class="world-tabs" role="tablist" aria-label="Periodos académicos">
+          <button class="world-tab active" type="button" role="tab" aria-selected="true" id="world-2026-2">WORLD 2026-2</button>
+          <button class="world-tab locked" type="button" role="tab" aria-selected="false" id="world-next">🔒 2027-1 (SOON)</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtrar por materia o tecnología"></div>
+
+      <div class="stage-grid" id="stage-grid"></div>
+
+      <div class="kbd-hint" aria-hidden="true">
+        <div><span>[← / →]</span> MOVER CURSOR</div>
+        <div><span>[ENTER]</span> ABRIR FICHA</div>
+        <div><span>[ESC]</span> CERRAR</div>
+      </div>
+    </section>
+
+    <!-- Directorio compatible con la guía académica -->
+    <section aria-label="Estructura del repositorio">
+      <div class="section-head">
+        <h2 class="section-title">DIRECTORY MAP</h2>
+      </div>
+      <div class="tree-panel">
+        <ul class="tree-list">
+          <li class="tree-item">
+            <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener">📄 README.md</a>
+            <span class="tree-note">Índice general en formato Markdown</span>
+          </li>
+          <li class="tree-item">
+            <a href="./2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/">📁 2026-2 - Lenguajes de programación/</a>
+            <span class="tree-note">Índice de la materia → Shoal Feast</span>
+          </li>
+          <li class="tree-item">
+            <a href="./2026-2%20-%20Sistemas%20Operativos/">📁 2026-2 - Sistemas Operativos/</a>
+            <span class="tree-note">Índice de la materia → Visualizador de concurrencia</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 José Rafael Brito · Hecho para GitHub Pages</span>
+      <span>HINT: ↑↑↓↓←→←→BA · <a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a></span>
+    </footer>
+  </main>
+
+  <!-- Modal de detalle de proyecto -->
+  <div class="modal-backdrop" id="stage-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      <div class="modal-head">
+        <span class="modal-head-title" id="modal-code">STAGE BRIEFING</span>
+        <button class="pixel-btn" type="button" id="modal-close" aria-label="Cerrar ficha">✕ ESC</button>
+      </div>
+      <div class="modal-banner" id="modal-banner"></div>
+      <div class="modal-content">
+        <div class="modal-title-row">
+          <div>
+            <h2 id="modal-title"></h2>
+            <p class="modal-subtitle" id="modal-subtitle"></p>
+          </div>
+          <span class="status-badge" id="modal-status" style="position: static;"></span>
+        </div>
+
+        <p id="modal-desc" style="font-size: 0.88rem; color: var(--text);"></p>
+
+        <div class="modal-bars" id="modal-bars"></div>
+
+        <div>
+          <p style="font-family: var(--pixel); font-size: 0.56rem; color: var(--cyan); margin-bottom: 8px;">KEY FEATURES</p>
+          <ul class="modal-bullets" id="modal-bullets"></ul>
+        </div>
+
+        <div class="stage-actions" id="modal-actions"></div>
+        <p class="modal-credits" id="modal-credits"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // DATOS DEL PORTAFOLIO (Para agregar un semestre nuevo, añade un objeto aquí)
+    // =========================================================================
+    const BANNERS = {
+      shoal: `
+        <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="320" height="140" fill="#0d2f5e"/>
+          <rect x="0" y="0" width="320" height="28" fill="#144582"/>
+          <rect x="0" y="28" width="320" height="32" fill="#10386c"/>
+          <!-- Algas pixeladas -->
+          <rect x="34" y="54" width="6" height="62" fill="#167c5c"/>
+          <rect x="40" y="64" width="6" height="52" fill="#1da377"/>
+          <rect x="82" y="76" width="6" height="40" fill="#14694f"/>
+          <rect x="278" y="58" width="6" height="58" fill="#167c5c"/>
+          <rect x="272" y="70" width="6" height="46" fill="#1da377"/>
+          <!-- Coral / Fondo marino -->
+          <rect x="0" y="114" width="320" height="26" fill="#c7b273"/>
+          <rect x="0" y="114" width="76" height="8" fill="#a84c8e"/>
+          <rect x="18" y="102" width="40" height="12" fill="#d160aa"/>
+          <rect x="190" y="108" width="54" height="6" fill="#9d894f"/>
+          <rect x="255" y="102" width="44" height="12" fill="#2c7da0"/>
+          <rect x="0" y="128" width="320" height="12" fill="#917d49"/>
+          <!-- Burbujas -->
+          <rect x="164" y="34" width="6" height="6" fill="#9be7ff"/>
+          <rect x="166" y="36" width="2" height="2" fill="#ffffff"/>
+          <rect x="114" y="42" width="4" height="4" fill="#7dd3fc"/>
+          <rect x="220" y="44" width="5" height="5" fill="#7dd3fc"/>
+          <!-- Pez pequeño (presa) -->
+          <rect x="66" y="76" width="4" height="8" fill="#38bdf8"/>
+          <rect x="70" y="74" width="12" height="12" fill="#7dd3fc"/>
+          <rect x="78" y="77" width="3" height="3" fill="#0d1b2a"/>
+          <!-- Pez jugador (Shoal Feast) -->
+          <rect x="128" y="64" width="6" height="20" fill="#d84315"/>
+          <rect x="134" y="68" width="6" height="12" fill="#ff7043"/>
+          <rect x="140" y="62" width="26" height="24" fill="#ff8c38"/>
+          <rect x="166" y="66" width="6" height="16" fill="#ff8c38"/>
+          <rect x="146" y="56" width="14" height="6" fill="#ffa726"/>
+          <rect x="146" y="78" width="18" height="6" fill="#ffd54f"/>
+          <rect x="160" y="66" width="6" height="6" fill="#ffffff"/>
+          <rect x="163" y="66" width="3" height="6" fill="#081423"/>
+          <!-- Depredador derecho -->
+          <rect x="226" y="56" width="46" height="30" fill="#4b5563"/>
+          <rect x="220" y="62" width="6" height="18" fill="#4b5563"/>
+          <rect x="224" y="74" width="44" height="12" fill="#b91c1c"/>
+          <rect x="272" y="58" width="12" height="26" fill="#374151"/>
+          <rect x="284" y="52" width="8" height="38" fill="#374151"/>
+          <rect x="228" y="62" width="6" height="6" fill="#ff4d4d"/>
+          <rect x="229" y="63" width="3" height="3" fill="#09090b"/>
+          <rect x="220" y="74" width="4" height="4" fill="#f8fafc"/>
+          <rect x="226" y="74" width="4" height="4" fill="#f8fafc"/>
+        </svg>`,
+      concurrency: `
+        <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="320" height="140" fill="#091526"/>
+          <rect x="0" y="28" width="320" height="2" fill="#163256"/>
+          <rect x="0" y="68" width="320" height="2" fill="#163256"/>
+          <rect x="0" y="108" width="320" height="2" fill="#163256"/>
+          <!-- Pistas de hilos -->
+          <rect x="18" y="34" width="136" height="14" fill="#112847"/>
+          <rect x="26" y="37" width="34" height="8" fill="#38bdf8"/>
+          <rect x="70" y="37" width="22" height="8" fill="#22d3ee"/>
+          <rect x="18" y="64" width="136" height="14" fill="#112847"/>
+          <rect x="44" y="67" width="44" height="8" fill="#34d399"/>
+          <rect x="98" y="67" width="38" height="8" fill="#10b981"/>
+          <rect x="18" y="94" width="136" height="14" fill="#112847"/>
+          <rect x="24" y="97" width="24" height="8" fill="#f472b6"/>
+          <rect x="60" y="97" width="52" height="8" fill="#ec4899"/>
+          <!-- Etiquetas pixeladas T1/T2/T3 -->
+          <rect x="10" y="37" width="4" height="8" fill="#38bdf8"/>
+          <rect x="10" y="67" width="4" height="8" fill="#34d399"/>
+          <rect x="10" y="97" width="4" height="8" fill="#f472b6"/>
+          <!-- Candado central (MUTEX) -->
+          <rect x="166" y="38" width="52" height="66" fill="#0f2c52"/>
+          <rect x="168" y="40" width="48" height="62" fill="#163c6e"/>
+          <rect x="180" y="48" width="24" height="20" fill="#fbbf24"/>
+          <rect x="184" y="52" width="16" height="16" fill="#163c6e"/>
+          <rect x="174" y="66" width="36" height="26" fill="#f59e0b"/>
+          <rect x="189" y="75" width="6" height="10" fill="#091526"/>
+          <!-- Semáforo lateral -->
+          <rect x="244" y="24" width="44" height="92" fill="#1f2937"/>
+          <rect x="248" y="28" width="36" height="84" fill="#111827"/>
+          <rect x="256" y="36" width="20" height="20" fill="#ef4444"/>
+          <rect x="256" y="60" width="20" height="20" fill="#fbbf24"/>
+          <rect x="256" y="84" width="20" height="20" fill="#34d399"/>
+          <rect x="260" y="88" width="6" height="6" fill="#d1fae5"/>
+          <rect x="260" y="40" width="6" height="6" fill="#fee2e2"/>
+        </svg>`
+    };
+
+    const STAGES = [
+      {
+        id: 'shoal-feast',
+        code: 'STAGE 1-1',
+        world: '2026-2',
+        subject: 'Lenguajes de Programación',
+        title: 'Shoal Feast',
+        date: 'DIC 2026',
+        status: 'CLEARED',
+        statusClass: 'status-cleared',
+        bannerKey: 'shoal',
+        shortDesc: 'Videojuego 2D de supervivencia y evolución marina hecho en Unity (C#). Come peces de menor etapa, evoluciona y supera dos niveles evitando depredadores.',
+        fullDesc: 'Juego arcade 2D desarrollado como proyecto de materia junto a José Troya. Incluye arquitectura modular en C#, generación ponderada de peces según la etapa del jugador, iluminación 2D en aguas profundas y persistencia de estadísticas entre escenas.',
+        tags: ['C#', 'Unity 2D', 'Game Dev'],
+        bars: [
+          { label: 'Arquitectura & Scripts (LevelManager / PlayerController)', value: 95 },
+          { label: 'Sistema de evolución y hitboxes dinámicas', value: 90 },
+          { label: 'Persistencia global (GameSessionState)', value: 92 },
+          { label: 'Nivel 2, iluminación 2D y GameSummaryUI', value: 88 }
+        ],
+        features: [
+          'Generación continua mediante corrutinas y probabilidades por etapa en FishSpawner.',
+          'Registro estático EdibleFish.ActiveFish para calcular posiciones seguras de respawn.',
+          'Estado persistente con DontDestroyOnLoad y snapshots al reintentar el nivel.',
+          'Pantalla de resumen final con puntaje acumulado, tiempo formateado y peces comidos.'
+        ],
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
+        folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
+        creditsHtml: 'Equipo: José Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) & José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
+      },
+      {
+        id: 'concurrencia-flask',
+        code: 'STAGE 2-1',
+        world: '2026-2',
+        subject: 'Sistemas Operativos',
+        title: 'Visualizador de Concurrencia',
+        date: 'DIC 2026',
+        status: 'REPO PENDING',
+        statusClass: 'status-pending',
+        bannerKey: 'concurrency',
+        shortDesc: 'Interfaz web en Flask y Python para visualizar ejecución concurrente de hilos, mutex y semáforos sobre recursos compartidos.',
+        fullDesc: 'Aplicación web didáctica orientada a comparar en tiempo real el comportamiento de hilos con y sin mecanismos de sincronización, mostrando condiciones de carrera, exclusión mutua con Lock, control con semáforos y casos de interbloqueo.',
+        tags: ['Python', 'Flask', 'threading', 'HTML'],
+        bars: [
+          { label: 'Ejecución concurrente (threading)', value: 90 },
+          { label: 'Sincronización (Mutex / Lock)', value: 88 },
+          { label: 'Control con semáforos', value: 85 },
+          { label: 'Interfaz de visualización en Flask', value: 84 }
+        ],
+        features: [
+          'Comparación visual entre ejecuciones con y sin sincronización de recursos.',
+          'Manejo de recursos compartidos básicos y complejos mediante mutex y semáforos.',
+          'Representación de estados de espera y escenarios de interbloqueo (deadlock).',
+          'Pendiente de enlazar repositorio público independiente desde el índice.'
+        ],
+        repoUrl: null,
+        folderUrl: './2026-2%20-%20Sistemas%20Operativos/',
+        creditsHtml: 'Autor: José Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) · Materia Sistemas Operativos.'
+      }
+    ];
+
+    // =========================================================================
+    // AUDIO 8-BIT (Web Audio API — cero archivos externos)
+    // =========================================================================
+    let audioCtx = null;
+    let sfxEnabled = false;
+
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'square';
+
+        if (type === 'hover') {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.04);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.05);
+        } else if (type === 'select') {
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(660, now + 0.05);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === 'close') {
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.09);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.1);
+        } else if (type === 'locked') {
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.setValueAtTime(140, now + 0.06);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.14);
+        } else if (type === 'evolve') {
+          [523, 659, 784, 1047].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'square';
+            o.frequency.setValueAtTime(freq, now + i * 0.07);
+            g.gain.setValueAtTime(0.045, now + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.11);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.12);
+          });
+        }
+      } catch (e) { /* Silencioso si el navegador bloquea audio */ }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE STATS, FILTROS, CARDS Y MODAL
+    // =========================================================================
+    let activeFilter = 'ALL';
+    let selectedIndex = 0;
+    let currentFiltered = [...STAGES];
+
+    const statsStrip = document.getElementById('stats-strip');
+    const filterBar = document.getElementById('filter-bar');
+    const stageGrid = document.getElementById('stage-grid');
+    const modal = document.getElementById('stage-modal');
+    const toast = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function renderStats() {
+      const worlds = new Set(STAGES.map(s => s.world)).size;
+      const cleared = STAGES.filter(s => s.status === 'CLEARED').length;
+      const tags = new Set(STAGES.flatMap(s => s.tags)).size;
+      const items = [
+        { label: 'WORLDS', value: `${worlds} PERIODO` },
+        { label: 'STAGES', value: `${STAGES.length} PROY.` },
+        { label: 'CLEARED', value: `${cleared} / ${STAGES.length}` },
+        { label: 'TECH ITEMS', value: `${tags} TAGS` }
+      ];
+      statsStrip.innerHTML = items.map(it => `
+        <div class="stat-box">
+          <span class="stat-label">${it.label}</span>
+          <span class="stat-value">${it.value}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderFilters() {
+      const subjects = [...new Set(STAGES.map(s => s.subject))];
+      const tags = [...new Set(STAGES.flatMap(s => s.tags))];
+      const options = ['ALL', ...subjects, ...tags];
+      filterBar.innerHTML = options.map(opt => `
+        <button type="button" class="filter-chip ${opt === activeFilter ? 'active' : ''}" data-filter="${opt}">
+          ${opt === 'ALL' ? '★ TODOS' : opt}
+        </button>
+      `).join('');
+
+      filterBar.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          selectedIndex = 0;
+          playSfx('hover');
+          renderFilters();
+          renderStages();
+        });
+      });
+    }
+
+    function getFilteredStages() {
+      if (activeFilter === 'ALL') return [...STAGES];
+      return STAGES.filter(s => s.subject === activeFilter || s.tags.includes(activeFilter));
+    }
+
+    function renderStages() {
+      currentFiltered = getFilteredStages();
+      if (selectedIndex >= currentFiltered.length) selectedIndex = 0;
+
+      if (!currentFiltered.length) {
+        stageGrid.innerHTML = `<div class="tree-panel">No hay proyectos en este filtro todavía.</div>`;
+        return;
+      }
+
+      stageGrid.innerHTML = currentFiltered.map((stage, idx) => `
+        <article class="stage-card ${idx === selectedIndex ? 'selected' : ''}" data-idx="${idx}" tabindex="0" aria-label="Abrir ficha de ${stage.title}">
+          <div class="stage-banner">
+            <span class="status-badge ${stage.statusClass}">${stage.status}</span>
+            ${BANNERS[stage.bannerKey]}
+          </div>
+          <div class="stage-body">
+            <div class="stage-meta">
+              <span>${stage.code} · ${stage.subject.toUpperCase()}</span>
+              <span>${stage.date}</span>
+            </div>
+            <h3 class="stage-title">${stage.title}</h3>
+            <p class="stage-desc">${stage.shortDesc}</p>
+            <div class="tag-row">
+              ${stage.tags.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+            </div>
+            <div class="stage-actions">
+              <button type="button" class="pixel-btn primary" data-open="${stage.id}">INSPECT</button>
+              ${stage.repoUrl
+                ? `<a class="pixel-btn" href="${stage.repoUrl}" target="_blank" rel="noopener" data-stop="1">REPO ↗</a>`
+                : `<a class="pixel-btn" href="${stage.folderUrl}" data-stop="1">ÍNDICE ↗</a>`}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      stageGrid.querySelectorAll('.stage-card').forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.addEventListener('mouseenter', () => {
+          if (selectedIndex !== idx) {
+            selectedIndex = idx;
+            updateSelectedVisual();
+            playSfx('hover');
+          }
+        });
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-stop]')) return;
+          openModal(currentFiltered[idx]);
+        });
+      });
+    }
+
+    function updateSelectedVisual() {
+      stageGrid.querySelectorAll('.stage-card').forEach((card, i) => {
+        card.classList.toggle('selected', i === selectedIndex);
+      });
+    }
+
+    function openModal(stage) {
+      if (!stage) return;
+      playSfx('select');
+      document.getElementById('modal-code').textContent = `${stage.code} // WORLD ${stage.world}`;
+      document.getElementById('modal-banner').innerHTML = BANNERS[stage.bannerKey];
+      document.getElementById('modal-title').textContent = stage.title;
+      document.getElementById('modal-subtitle').textContent = `${stage.subject} · ${stage.date}`;
+
+      const badge = document.getElementById('modal-status');
+      badge.textContent = stage.status;
+      badge.className = `status-badge ${stage.statusClass}`;
+
+      document.getElementById('modal-desc').textContent = stage.fullDesc;
+
+      document.getElementById('modal-bars').innerHTML = stage.bars.map(b => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${b.label}</span><span>${b.value}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${b.value}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-bullets').innerHTML = stage.features.map(f => `<li>${f}</li>`).join('');
+
+      const actions = [];
+      if (stage.repoUrl) {
+        actions.push(`<a class="pixel-btn primary" href="${stage.repoUrl}" target="_blank" rel="noopener">★ VER REPOSITORIO ↗</a>`);
+      }
+      actions.push(`<a class="pixel-btn" href="${stage.folderUrl}">📁 ÍNDICE DE LA MATERIA</a>`);
+      document.getElementById('modal-actions').innerHTML = actions.join('');
+
+      document.getElementById('modal-credits').innerHTML = stage.creditsHtml;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains('open')) return;
+      playSfx('close');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Controles del HUD
+    const crtBtn = document.getElementById('crt-toggle');
+    crtBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('crt-on');
+      crtBtn.classList.toggle('active', on);
+      crtBtn.setAttribute('aria-pressed', String(on));
+      crtBtn.textContent = on ? 'CRT: ON' : 'CRT: OFF';
+      playSfx('hover');
+    });
+
+    const sfxBtn = document.getElementById('sfx-toggle');
+    sfxBtn.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.classList.toggle('active', sfxEnabled);
+      sfxBtn.setAttribute('aria-pressed', String(sfxEnabled));
+      sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      if (sfxEnabled) playSfx('select');
+    });
+
+    document.getElementById('start-btn').addEventListener('click', () => playSfx('select'));
+
+    const lockedWorld = document.getElementById('world-next');
+    lockedWorld.addEventListener('click', () => {
+      lockedWorld.classList.remove('shake');
+      void lockedWorld.offsetWidth;
+      lockedWorld.classList.add('shake');
+      playSfx('locked');
+      showToast('🔒 WORLD 2027-1 SE DESBLOQUEA EN EL PRÓXIMO PERIODO');
+    });
+
+    // Navegación por teclado + Easter Egg Konami
+    const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let konamiPos = 0;
+
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === konami[konamiPos]) {
+        konamiPos++;
+        if (konamiPos === konami.length) {
+          triggerEvolution();
+          konamiPos = 0;
+        }
+      } else {
+        konamiPos = 0;
+      }
+
+      if (modal.classList.contains('open')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || key === 'd') {
+        if (currentFiltered.length) {
+          selectedIndex = (selectedIndex + 1) % currentFiltered.length;
+          updateSelectedVisual();
+          playSfx('hover');
+        }
+      } else if (e.key === 'ArrowLeft' || key === 'a') {
+        if (currentFiltered.length) {
+          selectedIndex = (selectedIndex - 1 + currentFiltered.length) % currentFiltered.length;
+          updateSelectedVisual();
+          playSfx('hover');
+        }
+      } else if (e.key === 'Enter') {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'A' || tag === 'BUTTON') return;
+        if (currentFiltered[selectedIndex]) openModal(currentFiltered[selectedIndex]);
+      }
+    });
+
+    // Click 5 veces al pez del perfil para activar Evolución
+    let fishClicks = 0;
+    const heroFish = document.getElementById('hero-fish');
+    heroFish.addEventListener('click', () => {
+      fishClicks++;
+      playSfx('hover');
+      if (fishClicks >= 5) {
+        fishClicks = 0;
+        triggerEvolution();
+      }
+    });
+
+    // =========================================================================
+    // CANVAS SUBMARINO ANIMADO (Burbujas + siluetas de peces)
+    // =========================================================================
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    let pointer = { x: -999, y: -999 };
+    let boostTimer = 0;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+
+    const bubbles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      s: Math.random() < 0.7 ? 3 : 5,
+      vy: 0.35 + Math.random() * 0.65,
+      drift: Math.random() * Math.PI * 2,
+      gold: false
+    }));
+
+    const fishList = Array.from({ length: 5 }, (_, i) => ({
+      x: Math.random() * W,
+      y: 90 + i * Math.max(85, H / 6),
+      vx: (Math.random() < 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.35),
+      scale: 3 + (i % 2)
+    }));
+
+    function triggerEvolution() {
+      boostTimer = 220;
+      playSfx('evolve');
+      showToast('★ LEVEL UP! MODO EVOLUCIÓN ACTIVADO ★');
+      for (let i = 0; i < 20; i++) {
+        bubbles.push({
+          x: Math.random() * W,
+          y: H - Math.random() * 60,
+          s: Math.random() < 0.5 ? 4 : 6,
+          vy: 1.4 + Math.random() * 1.4,
+          drift: Math.random() * 6,
+          gold: true
+        });
+      }
+    }
+
+    function drawPixelFish(x, y, scale, dir, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (dir < 0) ctx.scale(-1, 1);
+      ctx.fillStyle = color;
+      ctx.fillRect(-3 * scale, -1 * scale, 5 * scale, 3 * scale);
+      ctx.fillRect(-5 * scale, -2 * scale, 2 * scale, 5 * scale);
+      ctx.fillRect(2 * scale, 0, 1 * scale, 1 * scale);
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      const mult = boostTimer > 0 ? 2.4 : 1;
+      if (boostTimer > 0) boostTimer--;
+
+      // Peces de fondo
+      fishList.forEach(f => {
+        f.x += f.vx * mult;
+        if (f.x > W + 40) f.x = -40;
+        if (f.x < -40) f.x = W + 40;
+        drawPixelFish(f.x, f.y, f.scale, f.vx, boostTimer > 0 ? 'rgba(250, 204, 21, 0.24)' : 'rgba(56, 189, 248, 0.14)');
+      });
+
+      // Burbujas
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.y -= b.vy * mult;
+        b.x += Math.sin(b.drift + b.y * 0.02) * 0.35;
+
+        const dx = b.x - pointer.x;
+        const dy = b.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 90 && dist > 0) {
+          b.x += (dx / dist) * 1.4;
+          b.y += (dy / dist) * 0.6;
+        }
+
+        ctx.fillStyle = b.gold ? 'rgba(250, 204, 21, 0.72)' : 'rgba(125, 211, 252, 0.32)';
+        ctx.fillRect(Math.round(b.x), Math.round(b.y), b.s, b.s);
+
+        if (b.y < -12) {
+          if (b.gold && bubbles.length > 34) {
+            bubbles.splice(i, 1);
+          } else {
+            b.y = H + 10;
+            b.x = Math.random() * W;
+            b.gold = false;
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Inicialización
+    renderStats();
+    renderFilters();
+    renderStages();
+    animate();
+  </script>
+</body>
+</html>
