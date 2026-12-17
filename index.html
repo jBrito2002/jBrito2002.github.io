@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>jBrito2002 — Portafolio Académico</title>
-  <meta name="description" content="Portafolio académico interactivo de José Rafael Brito — Ingeniería en Computación (UEES)." />
+  <title>jBrito2002</title>
+  <meta name="description" content="Selector interactivo de proyectos de Jose Rafael Brito — Ingeniería en Computación (UEES)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -210,7 +210,7 @@
     }
 
     .hero-card::before {
-      content: "PORTAFOLIO // PERIODO 2026-2";
+      content: "PERIODO 2026-2";
       position: absolute;
       top: 0;
       right: 16px;
@@ -424,16 +424,20 @@
 
     .stage-banner {
       position: relative;
-      height: 158px;
+      aspect-ratio: 16 / 9;
+      width: 100%;
       border-bottom: 3px solid var(--border);
       background: #061630;
       overflow: hidden;
     }
 
-    .stage-banner svg {
+    .stage-banner svg,
+    .stage-banner img.stage-img {
       width: 100%;
       height: 100%;
       display: block;
+      object-fit: cover;
+      object-position: center;
     }
 
     .status-badge {
@@ -452,12 +456,6 @@
       color: var(--pure-white);
       border-color: var(--sky);
       box-shadow: 0 0 12px rgba(125, 211, 252, 0.35);
-    }
-
-    .status-pending {
-      color: var(--celeste);
-      border-color: var(--blue-mid);
-      box-shadow: 0 0 10px rgba(96, 165, 250, 0.22);
     }
 
     .stage-body {
@@ -605,15 +603,21 @@
     }
 
     .modal-banner {
-      height: 170px;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-height: 400px;
       border-bottom: 2px solid var(--border);
       overflow: hidden;
+      background: #061630;
     }
 
-    .modal-banner svg {
+    .modal-banner svg,
+    .modal-banner img.stage-img {
       width: 100%;
       height: 100%;
       display: block;
+      object-fit: cover;
+      object-position: center;
     }
 
     .modal-content {
@@ -842,8 +846,8 @@
       </div>
 
       <div class="hero-info">
-        <h1>JOSÉ RAFAEL BRITO</h1>
-        <p class="hero-sub">INGENIERÍA EN COMPUTACIÓN · UEES · PORTAFOLIO ACADÉMICO</p>
+        <h1>JOSE RAFAEL BRITO</h1>
+        <p class="hero-sub">INGENIERÍA EN COMPUTACIÓN · UEES</p>
         <p class="hero-desc">
           Selector interactivo de proyectos desarrollados a lo largo de la carrera, organizados por periodo y materia.
           Cada proyecto vive en su propio repositorio independiente y aquí puedes revisar sus mecánicas, tecnologías y documentación.
@@ -898,7 +902,7 @@
     </section>
 
     <footer>
-      <span>© 2026 José Rafael Brito · Publicado en GitHub Pages</span>
+      <span>© 2026 Jose Rafael Brito · Publicado en GitHub Pages</span>
       <a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>
     </footer>
   </main>
@@ -939,7 +943,7 @@
 
   <script>
     // =========================================================================
-    // DATOS DEL PORTAFOLIO (Añade aquí nuevos proyectos en futuros periodos)
+    // BANNERS DE RESPALDO (Se muestran si un proyecto no tiene imageUrl o falla)
     // =========================================================================
     const BANNERS = {
       shoal: `
@@ -947,29 +951,22 @@
           <rect width="320" height="140" fill="#071936"/>
           <rect x="0" y="0" width="320" height="32" fill="#0b2652"/>
           <rect x="0" y="110" width="320" height="30" fill="#041024"/>
-          <!-- Destellos puros -->
           <rect x="44" y="28" width="4" height="4" fill="#ffffff"/>
           <rect x="272" y="34" width="4" height="4" fill="#7dd3fc"/>
           <rect x="92" y="90" width="4" height="4" fill="#bae6fd"/>
           <rect x="234" y="84" width="4" height="4" fill="#f0f9ff"/>
           <rect x="194" y="22" width="3" height="3" fill="#bae6fd"/>
-          <!-- Marco central estilo retro -->
           <rect x="86" y="30" width="148" height="82" fill="#133a70"/>
           <rect x="90" y="34" width="140" height="74" fill="#0a2042"/>
-          <!-- Control luminoso blanco y celeste -->
           <rect x="122" y="54" width="76" height="34" fill="#1d4f91"/>
           <rect x="116" y="60" width="88" height="22" fill="#1d4f91"/>
           <rect x="122" y="58" width="76" height="26" fill="#103263"/>
-          <!-- Cruceta -->
           <rect x="134" y="64" width="6" height="14" fill="#e0f2fe"/>
           <rect x="130" y="68" width="14" height="6" fill="#e0f2fe"/>
-          <!-- Botones -->
           <rect x="176" y="65" width="6" height="6" fill="#ffffff"/>
           <rect x="186" y="71" width="6" height="6" fill="#7dd3fc"/>
-          <!-- Barra de luz -->
           <rect x="108" y="96" width="104" height="6" fill="#06142b"/>
           <rect x="110" y="98" width="78" height="2" fill="#e0f2fe"/>
-          <!-- Siluetas laterales -->
           <rect x="18" y="54" width="10" height="58" fill="#051329"/>
           <rect x="292" y="48" width="12" height="64" fill="#051329"/>
           <rect x="30" y="96" width="6" height="14" fill="#1e4b85"/>
@@ -981,7 +978,6 @@
           <rect x="0" y="28" width="320" height="2" fill="#183e73"/>
           <rect x="0" y="68" width="320" height="2" fill="#183e73"/>
           <rect x="0" y="108" width="320" height="2" fill="#183e73"/>
-          <!-- Pistas de hilos -->
           <rect x="18" y="34" width="136" height="14" fill="#0f2c57"/>
           <rect x="26" y="37" width="34" height="8" fill="#7dd3fc"/>
           <rect x="70" y="37" width="22" height="8" fill="#bae6fd"/>
@@ -991,18 +987,15 @@
           <rect x="18" y="94" width="136" height="14" fill="#0f2c57"/>
           <rect x="24" y="97" width="24" height="8" fill="#ffffff"/>
           <rect x="60" y="97" width="52" height="8" fill="#93c5fd"/>
-          <!-- Indicadores laterales -->
           <rect x="10" y="37" width="4" height="8" fill="#7dd3fc"/>
           <rect x="10" y="67" width="4" height="8" fill="#38bdf8"/>
           <rect x="10" y="97" width="4" height="8" fill="#ffffff"/>
-          <!-- Candado central (MUTEX) -->
           <rect x="166" y="38" width="52" height="66" fill="#103263"/>
           <rect x="168" y="40" width="48" height="62" fill="#184785"/>
           <rect x="180" y="48" width="24" height="20" fill="#e0f2fe"/>
           <rect x="184" y="52" width="16" height="16" fill="#184785"/>
           <rect x="174" y="66" width="36" height="26" fill="#bae6fd"/>
           <rect x="189" y="75" width="6" height="10" fill="#071936"/>
-          <!-- Indicador de estados en tonos puros -->
           <rect x="244" y="24" width="44" height="92" fill="#163b6e"/>
           <rect x="248" y="28" width="36" height="84" fill="#0a2042"/>
           <rect x="256" y="36" width="20" height="20" fill="#60a5fa"/>
@@ -1010,12 +1003,14 @@
           <rect x="256" y="84" width="20" height="20" fill="#ffffff"/>
           <rect x="260" y="40" width="6" height="6" fill="#dbeafe"/>
           <rect x="260" y="64" width="6" height="6" fill="#f0f9ff"/>
-          <!-- Motas de luz -->
           <rect x="138" y="16" width="4" height="4" fill="#ffffff"/>
           <rect x="300" y="52" width="4" height="4" fill="#bae6fd"/>
         </svg>`
     };
 
+    // =========================================================================
+    // DATOS DEL PORTAFOLIO
+    // =========================================================================
     const STAGES = [
       {
         id: 'shoal-feast',
@@ -1027,6 +1022,8 @@
         status: 'COMPLETADO',
         statusClass: 'status-cleared',
         bannerKey: 'shoal',
+        imageUrl: 'https://media.githubusercontent.com/media/jBrito2002/Shoal-Feast/main/docs/screenshots/main.png',
+        imageAlt: 'Pantalla principal de Shoal Feast',
         shortDesc: 'Videojuego 2D de supervivencia y evolución desarrollado en Unity (C#). Supera dos niveles con dificultad progresiva, sistema de etapas y persistencia de estadísticas.',
         fullDesc: 'Juego arcade 2D desarrollado como proyecto de materia junto a José Troya. Incluye arquitectura modular en C#, generación ponderada por etapas, iluminación 2D y persistencia de estadísticas entre escenas.',
         tags: ['C#', 'Unity 2D', 'Videojuegos'],
@@ -1042,9 +1039,9 @@
           'Estado persistente con DontDestroyOnLoad y copias de seguridad al reintentar el nivel.',
           'Pantalla de resumen final con puntaje acumulado, tiempo formateado y progreso total.'
         ],
-        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast/',
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
         folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
-        creditsHtml: 'Equipo: José Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
+        creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
       },
       {
         id: 'concurrencia-flask',
@@ -1053,9 +1050,11 @@
         subject: 'Sistemas Operativos',
         title: 'Visualizador de Concurrencia',
         date: 'DIC 2026',
-        status: 'REPO PENDIENTE',
-        statusClass: 'status-pending',
+        status: 'COMPLETADO',
+        statusClass: 'status-cleared',
         bannerKey: 'concurrency',
+        imageUrl: '', // Pega aquí la ruta o URL de su captura si quieres reemplazar el banner SVG
+        imageAlt: 'Captura del Visualizador de Concurrencia en Flask',
         shortDesc: 'Interfaz web en Flask y Python para visualizar ejecución concurrente de hilos, mutex y semáforos sobre recursos compartidos.',
         fullDesc: 'Aplicación web didáctica orientada a comparar en tiempo real el comportamiento de hilos con y sin mecanismos de sincronización, mostrando condiciones de carrera, exclusión mutua con Lock, control con semáforos y casos de interbloqueo.',
         tags: ['Python', 'Flask', 'threading', 'HTML'],
@@ -1068,18 +1067,33 @@
         features: [
           'Comparación visual entre ejecuciones con y sin sincronización de recursos.',
           'Manejo de recursos compartidos básicos y complejos mediante mutex y semáforos.',
-          'Representación de estados de espera y escenarios de interbloqueo.',
-          'Pendiente de enlazar su repositorio público independiente desde el índice.'
+          'Representación de estados de espera y escenarios de interbloqueo.'
         ],
-        repoUrl: null,
+        repoUrl: '', // Pega aquí la URL del repositorio de Visualizador de Concurrencia cuando quieras enlazarlo
         folderUrl: './2026-2%20-%20Sistemas%20Operativos/',
-        creditsHtml: 'Autor: José Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) · Materia Sistemas Operativos.'
+        creditsHtml: 'Autor: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) · Materia Sistemas Operativos.'
       }
     ];
 
     // =========================================================================
-    // RENDERIZADO DE ESTADÍSTICAS, FILTROS POR MATERIA, TARJETAS Y MODAL
+    // RENDERIZADO DE BANNERS, ESTADÍSTICAS, FILTROS, TARJETAS Y MODAL
     // =========================================================================
+    function renderBanner(stage) {
+      if (stage.imageUrl && stage.imageUrl.trim() !== '') {
+        return `<img class="stage-img" src="${stage.imageUrl}" alt="${stage.imageAlt || stage.title}" data-fallback="${stage.bannerKey}" />`;
+      }
+      return BANNERS[stage.bannerKey] || '';
+    }
+
+    function attachImageFallbacks(container) {
+      container.querySelectorAll('img[data-fallback]').forEach(img => {
+        img.addEventListener('error', () => {
+          const key = img.dataset.fallback;
+          if (BANNERS[key]) img.outerHTML = BANNERS[key];
+        }, { once: true });
+      });
+    }
+
     let activeFilter = 'TODOS';
     let currentFiltered = [...STAGES];
 
@@ -1147,7 +1161,7 @@
         <article class="stage-card" data-idx="${idx}" tabindex="0" aria-label="Abrir ficha de ${stage.title}">
           <div class="stage-banner">
             <span class="status-badge ${stage.statusClass}">${stage.status}</span>
-            ${BANNERS[stage.bannerKey]}
+            ${renderBanner(stage)}
           </div>
           <div class="stage-body">
             <div class="stage-meta">
@@ -1169,6 +1183,8 @@
         </article>
       `).join('');
 
+      attachImageFallbacks(stageGrid);
+
       stageGrid.querySelectorAll('.stage-card').forEach(card => {
         const idx = Number(card.dataset.idx);
         card.addEventListener('click', (e) => {
@@ -1187,7 +1203,10 @@
     function openModal(stage) {
       if (!stage) return;
       document.getElementById('modal-code').textContent = `${stage.code} // PERIODO ${stage.world}`;
-      document.getElementById('modal-banner').innerHTML = BANNERS[stage.bannerKey];
+      const modalBanner = document.getElementById('modal-banner');
+      modalBanner.innerHTML = renderBanner(stage);
+      attachImageFallbacks(modalBanner);
+
       document.getElementById('modal-title').textContent = stage.title;
       document.getElementById('modal-subtitle').textContent = `${stage.subject} · ${stage.date}`;
 
@@ -1258,9 +1277,9 @@
     });
 
     const palette = [
-      { core: '#ffffff', glow: '255, 255, 255' },  // luz blanca pura
-      { core: '#f0f9ff', glow: '186, 230, 253' },  // brillo celeste suave
-      { core: '#e0f2fe', glow: '125, 211, 252' }   // destello azul cielo
+      { core: '#ffffff', glow: '255, 255, 255' },
+      { core: '#f0f9ff', glow: '186, 230, 253' },
+      { core: '#e0f2fe', glow: '125, 211, 252' }
     ];
 
     const motes = Array.from({ length: 48 }, () => {
@@ -1319,7 +1338,6 @@
       requestAnimationFrame(animate);
     }
 
-    // Inicialización
     renderStats();
     renderFilters();
     renderStages();
