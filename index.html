@@ -215,7 +215,7 @@
     }
 
     .hero-card::before {
-      content: "PERIODO 2026-2";
+      content: "SEXTO PERIODO ORDINARIO";
       position: absolute;
       top: 0;
       right: 16px;
@@ -281,7 +281,7 @@
 
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
 
@@ -301,7 +301,7 @@
 
     .stat-value {
       font-family: var(--pixel);
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       color: var(--ice);
       text-shadow: 0 0 10px rgba(186, 230, 253, 0.42);
     }
@@ -394,7 +394,7 @@
       box-shadow: 0 0 16px rgba(186, 230, 253, 0.42);
     }
 
-    /* Controles del carrusel (flechas + barra) */
+    /* Controles de flechas del carrusel */
     .carousel-controls {
       display: flex;
       flex-wrap: wrap;
@@ -414,50 +414,6 @@
       gap: 8px;
     }
 
-    .carousel-track-wrap {
-      flex: 1 1 220px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .carousel-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 12px;
-      background: #051226;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      outline: none;
-    }
-
-    .carousel-slider:focus-visible {
-      border-color: var(--celeste);
-      box-shadow: 0 0 12px rgba(186, 230, 253, 0.4);
-    }
-
-    .carousel-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-      border: 2px solid #071a36;
-      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
-      cursor: pointer;
-    }
-
-    .carousel-slider::-moz-range-thumb {
-      width: 22px;
-      height: 18px;
-      border-radius: 0;
-      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-      border: 2px solid #071a36;
-      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
-      cursor: pointer;
-    }
-
     .carousel-counter {
       font-family: var(--pixel);
       font-size: 0.5rem;
@@ -465,10 +421,10 @@
       white-space: nowrap;
     }
 
-    /* Carrusel horizontal de tarjetas */
+    /* Carrusel horizontal con tarjetas más amplias para permitir desplazamiento */
     .stage-grid {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -492,8 +448,8 @@
     }
 
     .stage-card {
-      flex: 0 0 calc((100% - 40px) / 3);
-      min-width: 290px;
+      flex: 0 0 440px;
+      max-width: 100%;
       scroll-snap-align: start;
       background: var(--panel);
       border: 3px solid var(--border);
@@ -557,7 +513,7 @@
     }
 
     .stage-body {
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -576,13 +532,13 @@
 
     .stage-title {
       font-family: var(--pixel);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       line-height: 1.45;
       color: var(--pure-white);
     }
 
     .stage-desc {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
       flex: 1;
     }
@@ -862,12 +818,6 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 900px) {
-      .stage-card {
-        flex: 0 0 calc((100% - 20px) / 2);
-      }
-    }
-
     @media (max-width: 680px) {
       .hero-card {
         grid-template-columns: 1fr;
@@ -882,7 +832,6 @@
 
       .stage-card {
         flex: 0 0 100%;
-        min-width: 0;
       }
     }
   </style>
@@ -958,7 +907,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#seleccion-proyectos" class="pixel-btn primary" id="hero-start-btn">▶ VER PERIODO 2026-2</a>
+          <a href="#seleccion-proyectos" class="pixel-btn primary" id="hero-start-btn">▶ VER SEXTO PERIODO ORDINARIO</a>
           <a href="https://github.com/jBrito2002" target="_blank" rel="noopener" class="pixel-btn">★ GITHUB</a>
           <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
         </div>
@@ -972,30 +921,19 @@
       <div class="section-head">
         <h2 class="section-title">SELECCIÓN DE PROYECTOS</h2>
         <div class="world-tabs" role="tablist" aria-label="Periodos académicos">
-          <button class="world-tab active" type="button" role="tab" aria-selected="true" id="world-2026-2">PERIODO 2026-2</button>
-          <button class="world-tab locked" type="button" role="tab" aria-selected="false" id="world-next">🔒 2027-1 (PRONTO)</button>
+          <button class="world-tab active" type="button" role="tab" aria-selected="true" id="world-2026-2">SEXTO PERIODO ORDINARIO</button>
+          <button class="world-tab locked" type="button" role="tab" aria-selected="false" id="world-next">🔒 SÉPTIMO (PRONTO)</button>
         </div>
       </div>
 
       <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtrar por materia"></div>
 
-      <div class="carousel-controls" id="carousel-controls" aria-label="Controles del carrusel de proyectos">
+      <div class="carousel-controls" id="carousel-controls" aria-label="Controles de flechas del carrusel">
         <div class="carousel-arrows">
           <button type="button" class="pixel-btn" id="carousel-prev" aria-label="Proyecto anterior">◀</button>
           <button type="button" class="pixel-btn" id="carousel-next" aria-label="Proyecto siguiente">▶</button>
         </div>
-        <div class="carousel-track-wrap">
-          <input
-            type="range"
-            class="carousel-slider"
-            id="carousel-slider"
-            min="0"
-            max="100"
-            value="0"
-            aria-label="Barra de navegación del carrusel"
-          />
-          <span class="carousel-counter" id="carousel-counter">1 / 3</span>
-        </div>
+        <span class="carousel-counter" id="carousel-counter">1 / 3</span>
       </div>
 
       <div class="stage-grid" id="stage-grid" tabindex="0"></div>
@@ -1235,7 +1173,7 @@
       {
         id: 'shoal-feast',
         code: 'PROYECTO 1-1',
-        world: '2026-2',
+        world: 'SEXTO PERIODO ORDINARIO',
         subject: 'Lenguajes de Programación',
         title: 'Shoal Feast',
         date: 'DIC 2026',
@@ -1259,14 +1197,14 @@
           'Estado persistente con DontDestroyOnLoad y copias de seguridad al reintentar el nivel.',
           'Pantalla de resumen final con puntaje acumulado, tiempo formateado y progreso total.'
         ],
-        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast/',
         folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
         creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
       },
       {
         id: 'concurrencia-flask',
         code: 'PROYECTO 2-1',
-        world: '2026-2',
+        world: 'SEXTO PERIODO ORDINARIO',
         subject: 'Sistemas Operativos',
         title: 'Visualizador de Concurrencia',
         date: 'DIC 2026',
@@ -1296,7 +1234,7 @@
       {
         id: 'solicitudes-uees-integrador',
         code: 'PROYECTO 3-1',
-        world: '2026-2',
+        world: 'SEXTO PERIODO ORDINARIO',
         subject: 'Proyecto Integrador',
         title: 'Sistema de Solicitudes Estudiantiles UEES',
         date: 'NOV 2026',
@@ -1322,7 +1260,7 @@
         ],
         repoUrl: 'https://github.com/sandbox-lab-david/proyecto-integrador',
         folderUrl: '',
-        creditsHtml: 'Grupo 1 · Administración académica: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>), José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>), Fernando Costa (<a href="https://github.com/fcostar25" target="_blank" rel="noopener">@fcostar25</a>), Jorge Medina (<a href="https://github.com/jorgemedinauees" target="_blank" rel="noopener">@jorgemedinauees</a>) y David Motoche (<a href="https://github.com/GdavidM" target="_blank" rel="noopener">@GdavidM</a>, Scrum Master).'
+        creditsHtml: 'Grupo 1 · Administración académica: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>), José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>), Fernando Costa, Jorge Medina y David Motoche (Scrum Master).'
       }
     ];
 
@@ -1353,7 +1291,6 @@
     const stageGrid = document.getElementById('stage-grid');
     const carouselPrev = document.getElementById('carousel-prev');
     const carouselNext = document.getElementById('carousel-next');
-    const carouselSlider = document.getElementById('carousel-slider');
     const carouselCounter = document.getElementById('carousel-counter');
     const modal = document.getElementById('stage-modal');
     const toast = document.getElementById('toast');
@@ -1368,8 +1305,8 @@
 
     function getStepSize() {
       const card = stageGrid.querySelector('.stage-card');
-      if (!card) return 320;
-      return card.getBoundingClientRect().width + 20;
+      if (!card) return 462;
+      return card.getBoundingClientRect().width + 22;
     }
 
     function syncCarouselUI() {
@@ -1379,22 +1316,18 @@
 
       carouselPrev.disabled = !hasOverflow || stageGrid.scrollLeft <= 2;
       carouselNext.disabled = !hasOverflow || stageGrid.scrollLeft >= maxScroll - 2;
-      carouselSlider.disabled = !hasOverflow;
 
       if (!total) {
         carouselCounter.textContent = '0 / 0';
-        carouselSlider.value = 0;
         return;
       }
 
       if (!hasOverflow) {
-        carouselSlider.value = 0;
         carouselCounter.textContent = `${total} / ${total}`;
         return;
       }
 
       const ratio = stageGrid.scrollLeft / maxScroll;
-      carouselSlider.value = Math.round(ratio * 100);
       const currentIdx = Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1));
       carouselCounter.textContent = `${currentIdx} / ${total}`;
     }
@@ -1410,12 +1343,6 @@
     carouselPrev.addEventListener('click', () => scrollByStep(-1));
     carouselNext.addEventListener('click', () => scrollByStep(1));
 
-    carouselSlider.addEventListener('input', () => {
-      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
-      stageGrid.scrollLeft = (Number(carouselSlider.value) / 100) * maxScroll;
-      SFX.step();
-    });
-
     stageGrid.addEventListener('scroll', syncCarouselUI, { passive: true });
     window.addEventListener('resize', syncCarouselUI);
 
@@ -1430,11 +1357,10 @@
     });
 
     function renderStats() {
-      const worlds = new Set(STAGES.map(s => s.world)).size;
       const subjects = new Set(STAGES.map(s => s.subject)).size;
       const cleared = STAGES.filter(s => s.status === 'COMPLETADO').length;
       const items = [
-        { label: 'PERIODOS', value: `${worlds} PERIODO` },
+        { label: 'PERIODO', value: '6 · SEXTO' },
         { label: 'MATERIAS', value: `${subjects} MATERIAS` },
         { label: 'PROYECTOS', value: `${STAGES.length} PROY.` },
         { label: 'COMPLETADOS', value: `${cleared} / ${STAGES.length}` }
@@ -1529,7 +1455,7 @@
     function openModal(stage) {
       if (!stage) return;
       SFX.open();
-      document.getElementById('modal-code').textContent = `${stage.code} // PERIODO ${stage.world}`;
+      document.getElementById('modal-code').textContent = `${stage.code} // ${stage.world}`;
       const modalBanner = document.getElementById('modal-banner');
       modalBanner.innerHTML = renderBanner(stage);
       attachImageFallbacks(modalBanner);
@@ -1583,7 +1509,7 @@
 
     document.getElementById('world-next').addEventListener('click', () => {
       SFX.locked();
-      showToast('El periodo 2027-1 estará disponible próximamente.');
+      showToast('El Séptimo Periodo Ordinario estará disponible próximamente.');
     });
 
     // =========================================================================
