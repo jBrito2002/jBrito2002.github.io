@@ -22,6 +22,8 @@ jBrito2002.github.io/
 ├── README.md                                     # Documentación general del portafolio
 ├── img/                                          # Recursos visuales de apoyo para la portada
 ├── 2026-2 - Lenguajes de programación/
-│   └── index.html                                # Índice web de la materia
+│   ├── index.html                                # Índice web de la materia
+│   └── README.md                                 # Documentación y enlaces de la materia
 └── 2026-2 - Sistemas Operativos/
-    └── index.html                                # Índice web de la materia
+    ├── index.html                                # Índice web de la materia
+    └── README.md                                 # Documentación y enlaces de la materia
