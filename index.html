@@ -224,18 +224,18 @@
     .avatar-box {
       width: 114px;
       height: 114px;
-      border: 3px solid var(--celeste);
-      background: radial-gradient(circle at 50% 42%, rgba(224, 242, 254, 0.34), #0c2c56 68%, #051329 100%);
+      border: 3px solid #f59e0b;
+      background: radial-gradient(circle at 50% 48%, rgba(250, 204, 21, 0.24), #0c2447 68%, #051329 100%);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 28px rgba(186, 230, 253, 0.38), inset 0 0 18px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.28), inset 0 0 18px rgba(253, 224, 71, 0.12);
       user-select: none;
     }
 
     .avatar-box svg {
-      width: 82px;
-      height: 82px;
-      filter: drop-shadow(0 0 12px rgba(224, 242, 254, 0.72));
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.72));
       animation: floatSpirit 3.2s ease-in-out infinite;
     }
 
@@ -829,26 +829,18 @@
     <!-- Perfil -->
     <section class="hero-card" aria-label="Perfil del estudiante">
       <div class="avatar-box" aria-hidden="true">
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-          <!-- Orejas luminosas -->
-          <rect x="4" y="2" width="2" height="4" fill="#bae6fd"/>
-          <rect x="10" y="2" width="2" height="4" fill="#bae6fd"/>
-          <rect x="5" y="1" width="1" height="2" fill="#ffffff"/>
-          <rect x="10" y="1" width="1" height="2" fill="#ffffff"/>
-          <!-- Cabeza espiritual blanca y celeste -->
-          <rect x="4" y="5" width="8" height="6" fill="#e0f2fe"/>
-          <rect x="5" y="4" width="6" height="8" fill="#ffffff"/>
-          <!-- Ojos -->
-          <rect x="6" y="7" width="1" height="2" fill="#081a38"/>
-          <rect x="9" y="7" width="1" height="2" fill="#081a38"/>
-          <!-- Cuerpo -->
-          <rect x="5" y="11" width="6" height="3" fill="#dbeafe"/>
-          <rect x="6" y="12" width="4" height="2" fill="#7dd3fc"/>
-          <!-- Núcleo y partículas puras -->
-          <rect x="7" y="11" width="2" height="1" fill="#ffffff"/>
-          <rect x="2" y="6" width="1" height="1" fill="#e0f2fe"/>
-          <rect x="13" y="4" width="1" height="1" fill="#ffffff"/>
-          <rect x="13" y="10" width="1" height="1" fill="#7dd3fc"/>
+        <svg viewBox="0 0 24 24" shape-rendering="geometricPrecision">
+          <defs>
+            <linearGradient id="triforceGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#ca8a04" />
+            </linearGradient>
+          </defs>
+          <!-- Triángulo dorado estilo Trifuerza (uno solo) -->
+          <polygon points="12,2.5 22,20.5 2,20.5" fill="url(#triforceGold)" stroke="#fef9c3" stroke-width="0.9" stroke-linejoin="round" />
+          <!-- Bisel interno sutil para darle volumen -->
+          <polygon points="12,6.2 18.6,18.2 5.4,18.2" fill="none" stroke="rgba(161, 98, 7, 0.35)" stroke-width="0.8" />
         </svg>
       </div>
 
@@ -856,8 +848,8 @@
         <h1>JOSE RAFAEL BRITO</h1>
         <p class="hero-sub">INGENIERÍA EN COMPUTACIÓN · UEES</p>
         <p class="hero-desc">
-          Selector interactivo de proyectos desarrollados a lo largo de la carrera, organizados por periodo y materia.
-          Cada proyecto vive en su propio repositorio independiente y aquí puedes revisar sus mecánicas, tecnologías y documentación.
+          Aquí voy subiendo los proyectos que he ido haciendo durante la carrera, ordenados por semestre y materia.
+          Cada uno tiene su propio repositorio con el código y la explicación de cómo funciona.
         </p>
 
         <div class="hero-actions">
@@ -1046,7 +1038,7 @@
           'Estado persistente con DontDestroyOnLoad y copias de seguridad al reintentar el nivel.',
           'Pantalla de resumen final con puntaje acumulado, tiempo formateado y progreso total.'
         ],
-        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast/',
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
         folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
         creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
       },
