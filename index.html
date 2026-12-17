@@ -394,7 +394,7 @@
       box-shadow: 0 0 16px rgba(186, 230, 253, 0.42);
     }
 
-    /* Controles del carrusel (flechas + barra) */
+    /* Controles de flechas del carrusel */
     .carousel-controls {
       display: flex;
       flex-wrap: wrap;
@@ -414,50 +414,6 @@
       gap: 8px;
     }
 
-    .carousel-track-wrap {
-      flex: 1 1 220px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .carousel-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 12px;
-      background: #051226;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      outline: none;
-    }
-
-    .carousel-slider:focus-visible {
-      border-color: var(--celeste);
-      box-shadow: 0 0 12px rgba(186, 230, 253, 0.4);
-    }
-
-    .carousel-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-      border: 2px solid #071a36;
-      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
-      cursor: pointer;
-    }
-
-    .carousel-slider::-moz-range-thumb {
-      width: 22px;
-      height: 18px;
-      border-radius: 0;
-      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-      border: 2px solid #071a36;
-      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
-      cursor: pointer;
-    }
-
     .carousel-counter {
       font-family: var(--pixel);
       font-size: 0.5rem;
@@ -465,7 +421,7 @@
       white-space: nowrap;
     }
 
-    /* Carrusel horizontal de tarjetas con enfoque escalado */
+    /* Carrusel horizontal con barra de desplazamiento inferior y enfoque al seleccionar */
     .stage-grid {
       display: flex;
       align-items: center;
@@ -473,29 +429,30 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding: 18px 16px 22px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) rgba(5, 16, 36, 0.7);
+      padding: 18px 16px 24px;
+      scrollbar-width: auto;
+      scrollbar-color: #3b76b8 rgba(5, 16, 36, 0.85);
     }
 
     .stage-grid::-webkit-scrollbar {
-      height: 10px;
+      height: 14px;
     }
 
     .stage-grid::-webkit-scrollbar-track {
-      background: rgba(5, 16, 36, 0.72);
-      border: 1px solid var(--border-soft);
+      background: rgba(5, 16, 36, 0.85);
+      border: 2px solid var(--border-soft);
     }
 
     .stage-grid::-webkit-scrollbar-thumb {
-      background: #224d80;
-      border: 1px solid var(--celeste);
+      background: linear-gradient(180deg, #bae6fd 0%, #2c629e 100%);
+      border: 2px solid #071936;
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.35);
     }
 
     .stage-card {
       flex: 0 0 430px;
       max-width: 100%;
-      scroll-snap-align: center;
+      scroll-snap-align: start;
       background: var(--panel);
       border: 3px solid var(--border);
       box-shadow: 0 6px 0 rgba(3, 10, 24, 0.96);
@@ -503,29 +460,29 @@
       flex-direction: column;
       cursor: pointer;
       position: relative;
-      transform: scale(0.95);
-      opacity: 0.76;
+      transform: scale(1);
+      opacity: 1;
       transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       overflow: hidden;
       animation: cardPop 0.25s ease;
     }
 
     @keyframes cardPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 0.76; transform: translateY(0) scale(0.95); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .stage-card.is-active {
+    .stage-grid.has-selection .stage-card.is-selected {
       transform: scale(1.04);
       opacity: 1;
       border-color: var(--ice);
-      box-shadow: 0 10px 0 rgba(3, 10, 24, 0.96), 0 0 30px rgba(186, 230, 253, 0.34);
+      box-shadow: 0 10px 0 rgba(3, 10, 24, 0.96), 0 0 30px rgba(186, 230, 253, 0.36);
       z-index: 2;
     }
 
-    .stage-card.is-dimmed {
-      transform: scale(0.91);
-      opacity: 0.6;
+    .stage-grid.has-selection .stage-card:not(.is-selected) {
+      transform: scale(0.92);
+      opacity: 0.62;
     }
 
     .stage-card:hover,
@@ -533,7 +490,9 @@
       transform: scale(1.04) translateY(-3px);
       opacity: 1;
       border-color: var(--ice);
+      box-shadow: 0 10px 0 rgba(3, 10, 24, 0.96), 0 0 30px rgba(186, 230, 253, 0.36);
       outline: none;
+      z-index: 3;
     }
 
     .stage-banner {
@@ -988,23 +947,12 @@
 
       <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtrar por materia"></div>
 
-      <div class="carousel-controls" id="carousel-controls" aria-label="Controles del carrusel de proyectos">
+      <div class="carousel-controls" id="carousel-controls" aria-label="Controles de flechas del carrusel">
         <div class="carousel-arrows">
           <button type="button" class="pixel-btn" id="carousel-prev" aria-label="Proyecto anterior">◀</button>
           <button type="button" class="pixel-btn" id="carousel-next" aria-label="Proyecto siguiente">▶</button>
         </div>
-        <div class="carousel-track-wrap">
-          <input
-            type="range"
-            class="carousel-slider"
-            id="carousel-slider"
-            min="0"
-            max="100"
-            value="0"
-            aria-label="Barra de navegación del carrusel"
-          />
-          <span class="carousel-counter" id="carousel-counter">1 / 3</span>
-        </div>
+        <span class="carousel-counter" id="carousel-counter">1 / 3</span>
       </div>
 
       <div class="stage-grid" id="stage-grid" tabindex="0"></div>
@@ -1356,13 +1304,13 @@
 
     let activeFilter = 'TODOS';
     let currentFiltered = [...STAGES];
+    let selectedIndex = -1;
 
     const statsStrip = document.getElementById('stats-strip');
     const filterBar = document.getElementById('filter-bar');
     const stageGrid = document.getElementById('stage-grid');
     const carouselPrev = document.getElementById('carousel-prev');
     const carouselNext = document.getElementById('carousel-next');
-    const carouselSlider = document.getElementById('carousel-slider');
     const carouselCounter = document.getElementById('carousel-counter');
     const modal = document.getElementById('stage-modal');
     const toast = document.getElementById('toast');
@@ -1375,33 +1323,34 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    function getStepSize() {
-      const card = stageGrid.querySelector('.stage-card');
-      if (!card) return 454;
-      return card.getBoundingClientRect().width + 24;
+    function applySelectedCard() {
+      const cards = [...stageGrid.querySelectorAll('.stage-card')];
+      const active = selectedIndex >= 0 && selectedIndex < cards.length;
+      stageGrid.classList.toggle('has-selection', active);
+      cards.forEach((card, idx) => {
+        card.classList.toggle('is-selected', active && idx === selectedIndex);
+      });
     }
 
-    function updateActiveCardFocus() {
+    function selectCardByIndex(idx, shouldScroll = true, playSound = false) {
       const cards = [...stageGrid.querySelectorAll('.stage-card')];
-      if (!cards.length) return;
+      if (!cards.length) {
+        selectedIndex = -1;
+        applySelectedCard();
+        return;
+      }
+      const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+      selectedIndex = clamped;
+      applySelectedCard();
+      carouselCounter.textContent = `${clamped + 1} / ${cards.length}`;
 
-      const gridCenter = stageGrid.scrollLeft + stageGrid.clientWidth / 2;
-      let closestIdx = 0;
-      let minDist = Infinity;
-
-      cards.forEach((card, idx) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(gridCenter - cardCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
-        }
-      });
-
-      cards.forEach((card, idx) => {
-        card.classList.toggle('is-active', idx === closestIdx);
-        card.classList.toggle('is-dimmed', idx !== closestIdx);
-      });
+      if (shouldScroll) {
+        const card = cards[clamped];
+        const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
+        const target = Math.min(maxScroll, Math.max(0, card.offsetLeft - 16));
+        stageGrid.scrollTo({ left: target, behavior: 'smooth' });
+      }
+      if (playSound) SFX.step();
     }
 
     function syncCarouselUI() {
@@ -1411,44 +1360,27 @@
 
       carouselPrev.disabled = !hasOverflow || stageGrid.scrollLeft <= 2;
       carouselNext.disabled = !hasOverflow || stageGrid.scrollLeft >= maxScroll - 2;
-      carouselSlider.disabled = !hasOverflow;
 
       if (!total) {
         carouselCounter.textContent = '0 / 0';
-        carouselSlider.value = 0;
         return;
       }
 
-      if (!hasOverflow) {
-        carouselSlider.value = 0;
-        carouselCounter.textContent = `${total} / ${total}`;
-        updateActiveCardFocus();
-        return;
+      if (selectedIndex >= 0) {
+        carouselCounter.textContent = `${selectedIndex + 1} / ${total}`;
+      } else {
+        carouselCounter.textContent = `1 / ${total}`;
       }
-
-      const ratio = stageGrid.scrollLeft / maxScroll;
-      carouselSlider.value = Math.round(ratio * 100);
-      const currentIdx = Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1));
-      carouselCounter.textContent = `${currentIdx} / ${total}`;
-      updateActiveCardFocus();
     }
 
-    function scrollByStep(dir, playSound = true) {
-      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
-      if (maxScroll <= 0) return;
-      const target = Math.min(maxScroll, Math.max(0, stageGrid.scrollLeft + dir * getStepSize()));
-      stageGrid.scrollTo({ left: target, behavior: 'smooth' });
-      if (playSound) SFX.step();
-    }
+    carouselPrev.addEventListener('click', () => {
+      const base = selectedIndex >= 0 ? selectedIndex : 0;
+      selectCardByIndex(Math.max(0, base - 1), true, true);
+    });
 
-    carouselPrev.addEventListener('click', () => scrollByStep(-1));
-    carouselNext.addEventListener('click', () => scrollByStep(1));
-
-    carouselSlider.addEventListener('input', () => {
-      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
-      stageGrid.scrollLeft = (Number(carouselSlider.value) / 100) * maxScroll;
-      updateActiveCardFocus();
-      SFX.step();
+    carouselNext.addEventListener('click', () => {
+      const base = selectedIndex >= 0 ? selectedIndex : -1;
+      selectCardByIndex(Math.min(currentFiltered.length - 1, base + 1), true, true);
     });
 
     stageGrid.addEventListener('scroll', syncCarouselUI, { passive: true });
@@ -1457,10 +1389,12 @@
     stageGrid.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        scrollByStep(1);
+        const base = selectedIndex >= 0 ? selectedIndex : -1;
+        selectCardByIndex(Math.min(currentFiltered.length - 1, base + 1), true, true);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        scrollByStep(-1);
+        const base = selectedIndex >= 0 ? selectedIndex : 0;
+        selectCardByIndex(Math.max(0, base - 1), true, true);
       }
     });
 
@@ -1493,6 +1427,7 @@
       filterBar.querySelectorAll('.filter-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           activeFilter = btn.dataset.filter;
+          selectedIndex = -1;
           SFX.select();
           renderFilters();
           renderStages();
@@ -1539,22 +1474,39 @@
 
       attachImageFallbacks(stageGrid);
       stageGrid.scrollLeft = 0;
+      selectedIndex = -1;
+      applySelectedCard();
 
       stageGrid.querySelectorAll('.stage-card').forEach(card => {
         const idx = Number(card.dataset.idx);
+        card.addEventListener('mouseenter', () => {
+          selectedIndex = idx;
+          applySelectedCard();
+          carouselCounter.textContent = `${idx + 1} / ${currentFiltered.length}`;
+        });
         card.addEventListener('click', (e) => {
           if (e.target.closest('[data-stop]')) {
             SFX.click();
             return;
           }
+          selectedIndex = idx;
+          applySelectedCard();
           openModal(currentFiltered[idx]);
         });
         card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            selectedIndex = idx;
+            applySelectedCard();
             openModal(currentFiltered[idx]);
           }
         });
+      });
+
+      stageGrid.addEventListener('mouseleave', () => {
+        selectedIndex = -1;
+        applySelectedCard();
+        syncCarouselUI();
       });
 
       requestAnimationFrame(syncCarouselUI);
