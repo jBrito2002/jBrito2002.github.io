@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2 · Lenguajes de Programación — jBrito2002</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #030712;
+      --bg-deep: #070e1c;
+      --bg-mid: #0c1628;
+      --panel: rgba(11, 19, 34, 0.90);
+      --border: #465a78;
+      --border-soft: #28364d;
+      --text: #eef2f7;
+      --muted: #a6b4c9;
+      --accent: #d8e1ee;
+      --accent-soft: #8fa3bf;
+      --pixel: 'Press Start 2P', 'Courier New', monospace;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-pixel: 0 5px 0 rgba(1, 4, 10, 0.95);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--mono);
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 75% 40% at 22% -5%, rgba(216, 225, 238, 0.10), transparent 62%),
+        radial-gradient(ellipse 55% 35% at 85% 8%, rgba(143, 163, 191, 0.08), transparent 60%),
+        linear-gradient(180deg, #040914 0%, #091224 48%, #030712 100%);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .sky-rays {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(115deg, transparent 16%, rgba(216, 225, 238, 0.035) 28%, transparent 40%),
+        linear-gradient(104deg, transparent 52%, rgba(255, 255, 255, 0.025) 60%, transparent 72%);
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-pixel);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--pixel);
+      font-size: 0.66rem;
+      color: var(--accent);
+    }
+
+    .light-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(216, 225, 238, 0.7);
+      display: inline-block;
+    }
+
+    .pixel-btn {
+      font-family: var(--pixel);
+      font-size: 0.54rem;
+      padding: 9px 12px;
+      border: 2px solid var(--border);
+      background: #111c30;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #01040a;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pixel-btn:hover {
+      border-color: var(--accent);
+      background: #1a2a45;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .pixel-btn.primary {
+      background: linear-gradient(180deg, #eef2f7 0%, #c6d2e3 100%);
+      color: #070e1c;
+      border-color: #eef2f7;
+      box-shadow: 0 3px 0 #26344a;
+    }
+
+    .pixel-btn.primary:hover {
+      background: #ffffff;
+      color: #030712;
+    }
+
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(13, 22, 38, 0.94), rgba(7, 13, 24, 0.96));
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-pixel);
+      padding: 26px 24px;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .hero-panel::before {
+      content: "INDICE DE MATERIA";
+      position: absolute;
+      top: 0;
+      right: 16px;
+      background: var(--border);
+      color: var(--text);
+      font-family: var(--pixel);
+      font-size: 0.45rem;
+      padding: 5px 10px;
+    }
+
+    .hero-kicker {
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--pixel);
+      font-size: clamp(0.95rem, 2.3vw, 1.32rem);
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0 #02050c;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .project-card {
+      background: var(--panel);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-pixel);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .project-banner {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 380px;
+      width: 100%;
+      background: #040914;
+      border-bottom: 3px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: var(--pixel);
+      font-size: 0.46rem;
+      padding: 5px 8px;
+      border: 2px solid var(--accent);
+      background: rgba(5, 10, 20, 0.90);
+      color: var(--text);
+    }
+
+    .project-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .project-meta {
+      font-family: var(--pixel);
+      font-size: 0.48rem;
+      color: var(--accent-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-body h2 {
+      font-family: var(--pixel);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      background: rgba(216, 225, 238, 0.08);
+      border: 1px solid rgba(216, 225, 238, 0.28);
+      color: var(--accent);
+    }
+
+    .detail-box {
+      background: rgba(5, 10, 20, 0.70);
+      border: 1px solid var(--border-soft);
+      padding: 16px;
+    }
+
+    .detail-box h3 {
+      font-family: var(--pixel);
+      font-size: 0.54rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .bullet-list li::before {
+      content: "✦ ";
+      color: var(--accent-soft);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-rays" aria-hidden="true"></div>
+
+  <main class="wrapper">
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="light-dot" aria-hidden="true"></span>
+        <span>PERIODO 2026-2 · LENGUAJES</span>
+      </div>
+      <nav style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a class="pixel-btn" href="../">← VOLVER AL PORTAFOLIO</a>
+        <a class="pixel-btn" href="https://github.com/jBrito2002/Shoal-Feast" target="_blank" rel="noopener">REPOSITORIO ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero-panel">
+      <p class="hero-kicker">UEES · PERIODO 2026-2</p>
+      <h1>LENGUAJES DE PROGRAMACIÓN</h1>
+      <p class="hero-desc">
+        Índice de proyectos desarrollados en la materia Lenguajes de Programación. Aquí se recopila la arquitectura,
+        características principales y enlace al repositorio independiente de cada entrega.
+      </p>
+    </section>
+
+    <article class="project-card">
+      <div class="project-banner">
+        <span class="status-badge">COMPLETADO</span>
+        <img src="https://media.githubusercontent.com/media/jBrito2002/Shoal-Feast/main/docs/screenshots/main.png" alt="Pantalla principal de Shoal Feast" />
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span>PROYECTO 1-1 · UNITY 2D</span>
+          <span>DIC 2026</span>
+        </div>
+        <h2>Shoal Feast</h2>
+        <p>
+          Videojuego arcade 2D de supervivencia y evolución desarrollado en Unity (C#) junto a José Troya.
+          Controlas un pez que debe comerse a especies de menor etapa para crecer, evolucionar y superar los niveles sin ser atrapado por depredadores.
+        </p>
+
+        <div class="tag-row">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">Unity 2D</span>
+          <span class="tech-tag">Animator</span>
+          <span class="tech-tag">Videojuegos</span>
+        </div>
+
+        <div class="detail-box">
+          <h3>CONCEPTOS Y APORTES PRINCIPALES</h3>
+          <ul class="bullet-list">
+            <li>Arquitectura modular con LevelManager, PlayerController, FishSpawner, EdibleFish y AudioManager.</li>
+            <li>Generación continua mediante corrutinas (IEnumerator) y probabilidades ponderadas por etapa.</li>
+            <li>Lista estática EdibleFish.ActiveFish para calcular posiciones seguras de reaparición.</li>
+            <li>Persistencia de estado global con DontDestroyOnLoad (GameSessionState) entre Nivel 1 y Nivel 2.</li>
+            <li>Iluminación 2D en aguas profundas y panel de resumen final (GameSummaryUI).</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <a class="pixel-btn primary" href="https://github.com/jBrito2002/Shoal-Feast" target="_blank" rel="noopener">★ VER REPOSITORIO ↗</a>
+          <a class="pixel-btn" href="../">← INICIO</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <span>© 2026 Jose Rafael Brito · Lenguajes de Programación</span>
+      <a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>
+    </footer>
+  </main>
+</body>
+</html>
