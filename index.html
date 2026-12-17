@@ -854,7 +854,7 @@
         <div class="hero-actions">
           <a href="#seleccion-proyectos" class="pixel-btn primary">▶ VER PERIODO 2026-2</a>
           <a href="https://github.com/jBrito2002" target="_blank" rel="noopener" class="pixel-btn">★ GITHUB</a>
-          <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
+          <a href="https://github.com/jBrito2002/jBrito2002.github.io#readme" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
         </div>
 
         <div class="stats-strip" id="stats-strip"></div>
@@ -884,7 +884,7 @@
       <div class="tree-panel">
         <ul class="tree-list">
           <li class="tree-item">
-            <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener">📄 README.md</a>
+            <a href="https://github.com/jBrito2002/jBrito2002.github.io#readme" target="_blank" rel="noopener">📄 README.md</a>
             <span class="tree-note">Índice general en formato Markdown</span>
           </li>
           <li class="tree-item">
@@ -1003,6 +1003,25 @@
           <rect x="260" y="64" width="6" height="6" fill="#f0f9ff"/>
           <rect x="138" y="16" width="4" height="4" fill="#ffffff"/>
           <rect x="300" y="52" width="4" height="4" fill="#bae6fd"/>
+        </svg>`,
+      integrador: `
+        <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="320" height="140" fill="#071936"/>
+          <rect x="22" y="22" width="276" height="96" fill="#0c2650"/>
+          <rect x="26" y="26" width="268" height="18" fill="#143c75"/>
+          <rect x="34" y="31" width="64" height="8" fill="#bae6fd"/>
+          <rect x="218" y="31" width="68" height="8" fill="#7dd3fc"/>
+          <rect x="34" y="54" width="76" height="54" fill="#091d3d"/>
+          <rect x="42" y="62" width="60" height="6" fill="#e0f2fe"/>
+          <rect x="42" y="74" width="48" height="6" fill="#7dd3fc"/>
+          <rect x="42" y="86" width="54" height="6" fill="#bae6fd"/>
+          <rect x="120" y="54" width="166" height="54" fill="#0a2247"/>
+          <rect x="130" y="64" width="68" height="14" fill="#184785"/>
+          <rect x="206" y="64" width="70" height="14" fill="#184785"/>
+          <rect x="130" y="86" width="146" height="14" fill="#103263"/>
+          <rect x="138" y="90" width="92" height="6" fill="#ffffff"/>
+          <rect x="276" y="18" width="4" height="4" fill="#ffffff"/>
+          <rect x="16" y="114" width="4" height="4" fill="#bae6fd"/>
         </svg>`
     };
 
@@ -1037,7 +1056,7 @@
           'Estado persistente con DontDestroyOnLoad y copias de seguridad al reintentar el nivel.',
           'Pantalla de resumen final con puntaje acumulado, tiempo formateado y progreso total.'
         ],
-        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast/',
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
         folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
         creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
       },
@@ -1070,6 +1089,37 @@
         repoUrl: 'https://github.com/lukassoap/Sistemas-Operativos-Cajeros-Autom-ticos',
         folderUrl: './2026-2%20-%20Sistemas%20Operativos/',
         creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y Jose Ruiz (<a href="https://github.com/lukassoap" target="_blank" rel="noopener">@lukassoap</a>) · Materia Sistemas Operativos.'
+      },
+      {
+        id: 'solicitudes-uees-integrador',
+        code: 'PROYECTO 3-1',
+        world: '2026-2',
+        subject: 'Proyecto Integrador',
+        title: 'Sistema de Solicitudes Estudiantiles UEES',
+        date: 'NOV 2026',
+        status: 'COMPLETADO',
+        statusClass: 'status-cleared',
+        bannerKey: 'integrador',
+        imageUrl: '', // Pega aquí la ruta o URL de la imagen cuando la tengas lista
+        imageAlt: 'Sistema de Solicitudes Estudiantiles UEES — Administración Académica',
+        shortDesc: 'Aplicación web en Laravel y Prolog para trámites estudiantiles UEES; participación en Grupo 1 (Administración académica) con catálogos, roles, SIAC y contratos.',
+        fullDesc: 'Sistema web colaborativo en Laravel, Tailwind, PostgreSQL y Prolog para gestionar solicitudes académicas de estudiantes de la UEES. En el Grupo 1 (Administración académica) trabajamos la base común del sistema, catálogos académicos, control de acceso por roles, importaciones desde SIAC y contratos internos para los demás módulos.',
+        tags: ['Laravel', 'PostgreSQL', 'Prolog', 'Tailwind'],
+        bars: [
+          { label: 'Estructura académica y catálogos', value: 92 },
+          { label: 'Acceso por roles y marco común', value: 90 },
+          { label: 'Importaciones SIAC y contratos entre módulos', value: 88 },
+          { label: 'Datos de prueba y documentación', value: 86 }
+        ],
+        features: [
+          'Administración de facultades, carreras, mallas, periodos académicos, materias, paralelos y docentes.',
+          'Autenticación, roles y rutas protegidas junto al diseño común de vistas.',
+          'Importación de datos del SIAC con vista previa, historial y exportación de errores en CSV.',
+          'Servicios, enums, seeders y contratos internos consumidos por los demás equipos.'
+        ],
+        repoUrl: 'https://github.com/sandbox-lab-david/proyecto-integrador',
+        folderUrl: '',
+        creditsHtml: 'Grupo 1 · Administración académica: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>), José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>), Fernando Costa (<a href="https://github.com/fcostar25" target="_blank" rel="noopener">@fcostar25</a>), Jorge Medina (<a href="https://github.com/jorgemedinauees" target="_blank" rel="noopener">@jorgemedinauees</a>) y David Motoche (<a href="https://github.com/GdavidM" target="_blank" rel="noopener">@GdavidM</a>, Scrum Master).'
       }
     ];
 
@@ -1227,7 +1277,9 @@
       if (stage.repoUrl) {
         actions.push(`<a class="pixel-btn primary" href="${stage.repoUrl}" target="_blank" rel="noopener">★ VER REPOSITORIO ↗</a>`);
       }
-      actions.push(`<a class="pixel-btn" href="${stage.folderUrl}">📁 ÍNDICE DE LA MATERIA</a>`);
+      if (stage.folderUrl) {
+        actions.push(`<a class="pixel-btn" href="${stage.folderUrl}">📁 ÍNDICE DE LA MATERIA</a>`);
+      }
       document.getElementById('modal-actions').innerHTML = actions.join('');
 
       document.getElementById('modal-credits').innerHTML = stage.creditsHtml;
