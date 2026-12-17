@@ -620,6 +620,13 @@
       object-position: center;
     }
 
+    /* Evita recortar la captura vertical del simulador de concurrencia */
+    .stage-banner img.stage-img[src*="simulador.png"],
+    .modal-banner img.stage-img[src*="simulador.png"] {
+      object-fit: contain;
+      background: #f6f7fb;
+    }
+
     .modal-content {
       padding: 20px;
       display: grid;
@@ -878,7 +885,7 @@
       <div class="stage-grid" id="stage-grid"></div>
     </section>
 
-    <!-- Mapa de carpetas compatible con la guía -->
+    <!-- Mapa de carpetas -->
     <section aria-label="Mapa de carpetas del repositorio">
       <div class="section-head">
         <h2 class="section-title">MAPA DE CARPETAS</h2>
@@ -1039,7 +1046,7 @@
           'Estado persistente con DontDestroyOnLoad y copias de seguridad al reintentar el nivel.',
           'Pantalla de resumen final con puntaje acumulado, tiempo formateado y progreso total.'
         ],
-        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast',
+        repoUrl: 'https://github.com/jBrito2002/Shoal-Feast/',
         folderUrl: './2026-2%20-%20Lenguajes%20de%20programaci%C3%B3n/',
         creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y José Troya (<a href="https://github.com/JoseTroya-coder" target="_blank" rel="noopener">@JoseTroya-coder</a>).'
       },
@@ -1053,25 +1060,25 @@
         status: 'COMPLETADO',
         statusClass: 'status-cleared',
         bannerKey: 'concurrency',
-        imageUrl: '', // Pega aquí la ruta o URL de su captura si quieres reemplazar el banner SVG
-        imageAlt: 'Captura del Visualizador de Concurrencia en Flask',
-        shortDesc: 'Interfaz web en Flask y Python para visualizar ejecución concurrente de hilos, mutex y semáforos sobre recursos compartidos.',
-        fullDesc: 'Aplicación web didáctica orientada a comparar en tiempo real el comportamiento de hilos con y sin mecanismos de sincronización, mostrando condiciones de carrera, exclusión mutua con Lock, control con semáforos y casos de interbloqueo.',
+        imageUrl: './img/simulador.png',
+        imageAlt: 'Simulador de Concurrencia — Cajeros Automáticos',
+        shortDesc: 'Interfaz web en Flask y Python que simula transacciones concurrentes en cajeros automáticos, comparando recursos básicos y complejos con y sin sincronización.',
+        fullDesc: 'Aplicación web didáctica de cajeros automáticos orientada a comparar en tiempo real el comportamiento de hilos con y sin exclusión mutua (threading.Lock) sobre cuentas bancarias simuladas, mostrando condiciones de carrera, integridad del saldo y traza paso a paso.',
         tags: ['Python', 'Flask', 'threading', 'HTML'],
         bars: [
           { label: 'Ejecución concurrente (threading)', value: 90 },
           { label: 'Sincronización (Mutex / Lock)', value: 88 },
-          { label: 'Control con semáforos', value: 85 },
+          { label: 'Comparación Básico vs. Complejo', value: 85 },
           { label: 'Interfaz de visualización en Flask', value: 84 }
         ],
         features: [
-          'Comparación visual entre ejecuciones con y sin sincronización de recursos.',
-          'Manejo de recursos compartidos básicos y complejos mediante mutex y semáforos.',
-          'Representación de estados de espera y escenarios de interbloqueo.'
+          'Comparación visual entre ejecuciones con y sin sincronización de recursos (Con Lock / Sin Lock).',
+          'Soporte para recurso compartido básico (int) y complejo (dict con historial de movimientos).',
+          'Registro paso a paso de cada hilo con estado antes, resultado y estado final de la cuenta.'
         ],
-        repoUrl: '', // Pega aquí la URL del repositorio de Visualizador de Concurrencia cuando quieras enlazarlo
+        repoUrl: 'https://github.com/lukassoap/Sistemas-Operativos-Cajeros-Autom-ticos',
         folderUrl: './2026-2%20-%20Sistemas%20Operativos/',
-        creditsHtml: 'Autor: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) · Materia Sistemas Operativos.'
+        creditsHtml: 'Equipo: Jose Rafael Brito (<a href="https://github.com/jBrito2002" target="_blank" rel="noopener">@jBrito2002</a>) y Jose Ruiz (<a href="https://github.com/lukassoap" target="_blank" rel="noopener">@lukassoap</a>) · Materia Sistemas Operativos.'
       }
     ];
 
