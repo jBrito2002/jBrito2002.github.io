@@ -162,8 +162,8 @@
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .pixel-btn:hover,
-    .pixel-btn:focus-visible {
+    .pixel-btn:hover:not(:disabled),
+    .pixel-btn:focus-visible:not(:disabled) {
       border-color: var(--celeste);
       background: #164078;
       color: #ffffff;
@@ -172,9 +172,14 @@
       transform: translateY(-1px);
     }
 
-    .pixel-btn:active {
+    .pixel-btn:active:not(:disabled) {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #030a18;
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .pixel-btn.primary {
@@ -184,7 +189,7 @@
       box-shadow: 0 3px 0 #1e4b85, 0 0 18px rgba(186, 230, 253, 0.4);
     }
 
-    .pixel-btn.primary:hover {
+    .pixel-btn.primary:hover:not(:disabled) {
       background: #ffffff;
       color: #051329;
       border-color: #e0f2fe;
@@ -362,7 +367,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .filter-chip {
@@ -389,14 +394,107 @@
       box-shadow: 0 0 16px rgba(186, 230, 253, 0.42);
     }
 
-    /* Tarjetas de proyectos */
+    /* Controles del carrusel (flechas + barra) */
+    .carousel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(7, 21, 44, 0.88);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 4px 0 rgba(3, 10, 24, 0.85);
+      margin-bottom: 16px;
+    }
+
+    .carousel-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-track-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carousel-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 12px;
+      background: #051226;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .carousel-slider:focus-visible {
+      border-color: var(--celeste);
+      box-shadow: 0 0 12px rgba(186, 230, 253, 0.4);
+    }
+
+    .carousel-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+      border: 2px solid #071a36;
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
+      cursor: pointer;
+    }
+
+    .carousel-slider::-moz-range-thumb {
+      width: 22px;
+      height: 18px;
+      border-radius: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+      border: 2px solid #071a36;
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.65);
+      cursor: pointer;
+    }
+
+    .carousel-counter {
+      font-family: var(--pixel);
+      font-size: 0.5rem;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    /* Carrusel horizontal de tarjetas */
     .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      display: flex;
       gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) rgba(5, 16, 36, 0.7);
+    }
+
+    .stage-grid::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .stage-grid::-webkit-scrollbar-track {
+      background: rgba(5, 16, 36, 0.72);
+      border: 1px solid var(--border-soft);
+    }
+
+    .stage-grid::-webkit-scrollbar-thumb {
+      background: #224d80;
+      border: 1px solid var(--celeste);
     }
 
     .stage-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+      min-width: 290px;
+      scroll-snap-align: start;
       background: var(--panel);
       border: 3px solid var(--border);
       box-shadow: 0 6px 0 rgba(3, 10, 24, 0.96);
@@ -764,6 +862,12 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 900px) {
+      .stage-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+      }
+    }
+
     @media (max-width: 680px) {
       .hero-card {
         grid-template-columns: 1fr;
@@ -776,8 +880,9 @@
         height: 92px;
       }
 
-      .stage-grid {
-        grid-template-columns: 1fr;
+      .stage-card {
+        flex: 0 0 100%;
+        min-width: 0;
       }
     }
   </style>
@@ -822,6 +927,7 @@
         <span>JBRITO2002.GITHUB.IO</span>
       </div>
       <nav class="hud-controls" aria-label="Enlaces principales">
+        <button class="pixel-btn" type="button" id="sfx-toggle" aria-pressed="true">🔊 SFX: ON</button>
         <a class="pixel-btn" href="https://github.com/jBrito2002/jBrito2002.github.io" target="_blank" rel="noopener">REPOSITORIO ↗</a>
       </nav>
     </header>
@@ -852,9 +958,9 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#seleccion-proyectos" class="pixel-btn primary">▶ VER PERIODO 2026-2</a>
+          <a href="#seleccion-proyectos" class="pixel-btn primary" id="hero-start-btn">▶ VER PERIODO 2026-2</a>
           <a href="https://github.com/jBrito2002" target="_blank" rel="noopener" class="pixel-btn">★ GITHUB</a>
-          <a href="https://github.com/jBrito2002/jBrito2002.github.io#readme" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
+          <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener" class="pixel-btn">📄 README</a>
         </div>
 
         <div class="stats-strip" id="stats-strip"></div>
@@ -873,7 +979,26 @@
 
       <div class="filter-bar" id="filter-bar" role="group" aria-label="Filtrar por materia"></div>
 
-      <div class="stage-grid" id="stage-grid"></div>
+      <div class="carousel-controls" id="carousel-controls" aria-label="Controles del carrusel de proyectos">
+        <div class="carousel-arrows">
+          <button type="button" class="pixel-btn" id="carousel-prev" aria-label="Proyecto anterior">◀</button>
+          <button type="button" class="pixel-btn" id="carousel-next" aria-label="Proyecto siguiente">▶</button>
+        </div>
+        <div class="carousel-track-wrap">
+          <input
+            type="range"
+            class="carousel-slider"
+            id="carousel-slider"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Barra de navegación del carrusel"
+          />
+          <span class="carousel-counter" id="carousel-counter">1 / 3</span>
+        </div>
+      </div>
+
+      <div class="stage-grid" id="stage-grid" tabindex="0"></div>
     </section>
 
     <!-- Mapa de carpetas -->
@@ -884,7 +1009,7 @@
       <div class="tree-panel">
         <ul class="tree-list">
           <li class="tree-item">
-            <a href="https://github.com/jBrito2002/jBrito2002.github.io#readme" target="_blank" rel="noopener">📄 README.md</a>
+            <a href="https://github.com/jBrito2002/jBrito2002.github.io/blob/main/README.md" target="_blank" rel="noopener">📄 README.md</a>
             <span class="tree-note">Índice general en formato Markdown</span>
           </li>
           <li class="tree-item">
@@ -940,6 +1065,84 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // =========================================================================
+    // SONIDOS RETRO SINTETIZADOS (Web Audio API)
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, duration = 0.06, type = 'square', gainVal = 0.035, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      }
+
+      return {
+        click() { tone(520, 0.045, 'square', 0.03); },
+        select() { tone(660, 0.05, 'triangle', 0.04); tone(880, 0.06, 'triangle', 0.035, 0.045); },
+        step() { tone(440, 0.04, 'triangle', 0.03); },
+        open() { tone(587, 0.055, 'triangle', 0.038); tone(784, 0.08, 'triangle', 0.038, 0.05); },
+        close() { tone(620, 0.05, 'triangle', 0.032); tone(420, 0.07, 'triangle', 0.032, 0.045); },
+        locked() { tone(240, 0.08, 'sawtooth', 0.025); tone(190, 0.1, 'sawtooth', 0.025, 0.07); },
+        toggle() {
+          enabled = !enabled;
+          if (enabled) {
+            const c = ensureCtx();
+            if (c) {
+              const now = c.currentTime;
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(700, now);
+              gain.gain.setValueAtTime(0.035, now);
+              gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.06);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(now);
+              osc.stop(now + 0.07);
+            }
+          }
+          return enabled;
+        },
+        isEnabled() { return enabled; }
+      };
+    })();
+
+    const sfxBtn = document.getElementById('sfx-toggle');
+    sfxBtn.addEventListener('click', () => {
+      const on = SFX.toggle();
+      sfxBtn.textContent = on ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      sfxBtn.setAttribute('aria-pressed', String(on));
+    });
+
+    document.getElementById('hero-start-btn').addEventListener('click', () => SFX.select());
+    document.querySelectorAll('.hud-controls a, .hero-actions a').forEach(el => {
+      el.addEventListener('click', () => SFX.click());
+    });
+
     // =========================================================================
     // BANNERS DE RESPALDO (Se muestran si un proyecto no tiene imageUrl o falla)
     // =========================================================================
@@ -1100,7 +1303,7 @@
         status: 'COMPLETADO',
         statusClass: 'status-cleared',
         bannerKey: 'integrador',
-        imageUrl: '', // Pega aquí la ruta o URL de la imagen cuando la tengas lista
+        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHsirAeVA7EQnYgqfoTj60x8YuozWavS5KXwphd22jGEhUCxYgkCvW4xQ&s=10',
         imageAlt: 'Sistema de Solicitudes Estudiantiles UEES — Administración Académica',
         shortDesc: 'Aplicación web en Laravel y Prolog para trámites estudiantiles UEES; participación en Grupo 1 (Administración académica) con catálogos, roles, SIAC y contratos.',
         fullDesc: 'Sistema web colaborativo en Laravel, Tailwind, PostgreSQL y Prolog para gestionar solicitudes académicas de estudiantes de la UEES. En el Grupo 1 (Administración académica) trabajamos la base común del sistema, catálogos académicos, control de acceso por roles, importaciones desde SIAC y contratos internos para los demás módulos.',
@@ -1124,7 +1327,7 @@
     ];
 
     // =========================================================================
-    // RENDERIZADO DE BANNERS, ESTADÍSTICAS, FILTROS, TARJETAS Y MODAL
+    // RENDERIZADO DE BANNERS, ESTADÍSTICAS, FILTROS, CARRUSEL Y MODAL
     // =========================================================================
     function renderBanner(stage) {
       if (stage.imageUrl && stage.imageUrl.trim() !== '') {
@@ -1148,6 +1351,10 @@
     const statsStrip = document.getElementById('stats-strip');
     const filterBar = document.getElementById('filter-bar');
     const stageGrid = document.getElementById('stage-grid');
+    const carouselPrev = document.getElementById('carousel-prev');
+    const carouselNext = document.getElementById('carousel-next');
+    const carouselSlider = document.getElementById('carousel-slider');
+    const carouselCounter = document.getElementById('carousel-counter');
     const modal = document.getElementById('stage-modal');
     const toast = document.getElementById('toast');
 
@@ -1158,6 +1365,69 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
+
+    function getStepSize() {
+      const card = stageGrid.querySelector('.stage-card');
+      if (!card) return 320;
+      return card.getBoundingClientRect().width + 20;
+    }
+
+    function syncCarouselUI() {
+      const total = currentFiltered.length;
+      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
+      const hasOverflow = maxScroll > 4 && total > 1;
+
+      carouselPrev.disabled = !hasOverflow || stageGrid.scrollLeft <= 2;
+      carouselNext.disabled = !hasOverflow || stageGrid.scrollLeft >= maxScroll - 2;
+      carouselSlider.disabled = !hasOverflow;
+
+      if (!total) {
+        carouselCounter.textContent = '0 / 0';
+        carouselSlider.value = 0;
+        return;
+      }
+
+      if (!hasOverflow) {
+        carouselSlider.value = 0;
+        carouselCounter.textContent = `${total} / ${total}`;
+        return;
+      }
+
+      const ratio = stageGrid.scrollLeft / maxScroll;
+      carouselSlider.value = Math.round(ratio * 100);
+      const currentIdx = Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1));
+      carouselCounter.textContent = `${currentIdx} / ${total}`;
+    }
+
+    function scrollByStep(dir, playSound = true) {
+      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
+      if (maxScroll <= 0) return;
+      const target = Math.min(maxScroll, Math.max(0, stageGrid.scrollLeft + dir * getStepSize()));
+      stageGrid.scrollTo({ left: target, behavior: 'smooth' });
+      if (playSound) SFX.step();
+    }
+
+    carouselPrev.addEventListener('click', () => scrollByStep(-1));
+    carouselNext.addEventListener('click', () => scrollByStep(1));
+
+    carouselSlider.addEventListener('input', () => {
+      const maxScroll = Math.max(0, stageGrid.scrollWidth - stageGrid.clientWidth);
+      stageGrid.scrollLeft = (Number(carouselSlider.value) / 100) * maxScroll;
+      SFX.step();
+    });
+
+    stageGrid.addEventListener('scroll', syncCarouselUI, { passive: true });
+    window.addEventListener('resize', syncCarouselUI);
+
+    stageGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollByStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollByStep(-1);
+      }
+    });
 
     function renderStats() {
       const worlds = new Set(STAGES.map(s => s.world)).size;
@@ -1189,6 +1459,7 @@
       filterBar.querySelectorAll('.filter-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           activeFilter = btn.dataset.filter;
+          SFX.select();
           renderFilters();
           renderStages();
         });
@@ -1202,6 +1473,7 @@
 
       if (!currentFiltered.length) {
         stageGrid.innerHTML = `<div class="tree-panel">Aún no hay proyectos en esta materia.</div>`;
+        syncCarouselUI();
         return;
       }
 
@@ -1232,11 +1504,15 @@
       `).join('');
 
       attachImageFallbacks(stageGrid);
+      stageGrid.scrollLeft = 0;
 
       stageGrid.querySelectorAll('.stage-card').forEach(card => {
         const idx = Number(card.dataset.idx);
         card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-stop]')) return;
+          if (e.target.closest('[data-stop]')) {
+            SFX.click();
+            return;
+          }
           openModal(currentFiltered[idx]);
         });
         card.addEventListener('keydown', (e) => {
@@ -1246,10 +1522,13 @@
           }
         });
       });
+
+      requestAnimationFrame(syncCarouselUI);
     }
 
     function openModal(stage) {
       if (!stage) return;
+      SFX.open();
       document.getElementById('modal-code').textContent = `${stage.code} // PERIODO ${stage.world}`;
       const modalBanner = document.getElementById('modal-banner');
       modalBanner.innerHTML = renderBanner(stage);
@@ -1289,6 +1568,7 @@
 
     function closeModal() {
       if (!modal.classList.contains('open')) return;
+      SFX.close();
       modal.classList.remove('open');
       document.body.style.overflow = '';
     }
@@ -1302,6 +1582,7 @@
     });
 
     document.getElementById('world-next').addEventListener('click', () => {
+      SFX.locked();
       showToast('El periodo 2027-1 estará disponible próximamente.');
     });
 
@@ -1317,6 +1598,7 @@
     function resizeCanvas() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
+      syncCarouselUI();
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
